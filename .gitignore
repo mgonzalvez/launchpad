@@ -22,6 +22,9 @@ voice-samples/
 # Local dev folder
 new/
 
+# Pasted social comments used as content input
+preview-projects.txt
+
 # Saved campaign pages used as scraping input (20 MB, would bloat the Pages artifact)
 upstream/
 
