@@ -654,7 +654,8 @@
       "promoDetails": "Campaign ended Nov 25. Late pledge available.",
       "isPreview": false,
       "isLatePledge": true,
-      "latePledgeUrl": "https://gamefound.com/en/projects/themoongrel/cassette_zombies"
+      "latePledgeUrl": "https://gamefound.com/en/projects/themoongrel/cassette_zombies",
+      "isArchived": true
     },
     {
       "slug": "the-30s",
@@ -670,7 +671,8 @@
       "promoDetails": "",
       "isPreview": false,
       "isLatePledge": true,
-      "latePledgeUrl": "https://gamefound.com/pt/projects/darkkena/the-30s"
+      "latePledgeUrl": "https://gamefound.com/pt/projects/darkkena/the-30s",
+      "isArchived": true
     },
     {
       "slug": "locked-in",
@@ -713,7 +715,8 @@
       "publisher": "Kinroku",
       "promoDetails": "Campaign ended August 11. Late pledge available.",
       "isLatePledge": true,
-      "latePledgeUrl": "https://www.kickstarter.com/projects/kinroku/legends-of-mana-island"
+      "latePledgeUrl": "https://www.kickstarter.com/projects/kinroku/legends-of-mana-island",
+      "isArchived": true
     },
     {
       "slug": "red-panda-surprise",
@@ -770,7 +773,8 @@
       ],
       "publisher": "Fountain Mouse Games",
       "isPreOrder": true,
-      "preOrderUrl": "https://www.kickstarter.com/projects/johnathansorce/courage-and-cunning"
+      "preOrderUrl": "https://www.kickstarter.com/projects/johnathansorce/courage-and-cunning",
+      "isArchived": true
     },
     {
       "slug": "this-fight-is-staged",
@@ -837,7 +841,8 @@
       "designer": "Martin Oddino",
       "publisher": "Mike Gnade Games",
       "isLatePledge": true,
-      "promoDetails": "$9 PnP pledge tier for The Lost Island, The Secret Valley & Machaqa expansion. Award-winning games from Argentina make their English debut."
+      "promoDetails": "$9 PnP pledge tier for The Lost Island, The Secret Valley & Machaqa expansion. Award-winning games from Argentina make their English debut.",
+      "isArchived": true
     },
     {
       "slug": "midtown-mall",
@@ -865,7 +870,8 @@
       "publisher": "Time to Dice",
       "promoDetails": "Campaign is live. Uses a standard deck of 52 cards. Late pledge is available.",
       "isLatePledge": true,
-      "latePledgeUrl": "https://www.kickstarter.com/projects/timetodice/red-dungeon"
+      "latePledgeUrl": "https://www.kickstarter.com/projects/timetodice/red-dungeon",
+      "isArchived": true
     },
     {
       "slug": "fliegerkorps",
@@ -881,7 +887,8 @@
       "promoDetails": "Includes printable game sheets and card assets.",
       "isLatePledge": true,
       "latePledgeUrl": "https://www.kickstarter.com/projects/105281170/fliegerkorps",
-      "imagePosition": "center 85%"
+      "imagePosition": "center 85%",
+      "isArchived": true
     },
     {
       "slug": "king",
@@ -922,7 +929,8 @@
       "publisher": "Keepers of Fun",
       "promoDetails": "Shared in this week's creator thread. Late pledge is available.",
       "isLatePledge": true,
-      "latePledgeUrl": "https://www.kickstarter.com/projects/keepersoffun/orman-a-roll-and-plant-print-and-play-game"
+      "latePledgeUrl": "https://www.kickstarter.com/projects/keepersoffun/orman-a-roll-and-plant-print-and-play-game",
+      "isArchived": true
     },
     {
       "slug": "beastward-monster-hunt-rpg-boardgame",
@@ -1016,7 +1024,8 @@
       "publisher": "Weird Giraffe Games",
       "promoDetails": "$10 print-and-play pledge tier was available during campaign; pre-order remains available.",
       "isPreOrder": true,
-      "preOrderUrl": "https://www.kickstarter.com/projects/weirdgiraffegames/logic-and-lore-2nd-edition/description"
+      "preOrderUrl": "https://www.kickstarter.com/projects/weirdgiraffegames/logic-and-lore-2nd-edition/description",
+      "isArchived": true
     },
     {
       "slug": "the-black-dahlia-case-murder-mystery-game",
@@ -1044,7 +1053,8 @@
       "publisher": "Rollnwrite",
       "promoDetails": "Late pledge is available.",
       "isLatePledge": true,
-      "latePledgeUrl": "https://www.kickstarter.com/projects/rollnwrite/rolling-pirates"
+      "latePledgeUrl": "https://www.kickstarter.com/projects/rollnwrite/rolling-pirates",
+      "isArchived": true
     },
     {
       "slug": "hidden-realms-the-mummys-tomb",
@@ -1140,7 +1150,8 @@
       "publisher": "Button Shy",
       "promoDetails": "$10 print-and-play campaign with late pledge available.",
       "isLatePledge": true,
-      "latePledgeUrl": "https://www.kickstarter.com/projects/239309591/the-daily-weather/description"
+      "latePledgeUrl": "https://www.kickstarter.com/projects/239309591/the-daily-weather/description",
+      "isArchived": true
     },
     {
       "slug": "forage-honeypot",
@@ -1198,7 +1209,8 @@
       "publisher": "Lemery Games",
       "promoDetails": "$7 print-and-play pledge level; late pledge available.",
       "isLatePledge": true,
-      "latePledgeUrl": "https://www.kickstarter.com/projects/lemerygames/ludos-the-ancient-games-collection-europe"
+      "latePledgeUrl": "https://www.kickstarter.com/projects/lemerygames/ludos-the-ancient-games-collection-europe",
+      "isArchived": true
     },
     {
       "slug": "hex-factor",
@@ -1225,7 +1237,8 @@
       "designer": "Amanda Kastner",
       "promoDetails": "$30 print-on-demand pledge level; late pledge available.",
       "isLatePledge": true,
-      "latePledgeUrl": "https://www.kickstarter.com/projects/storyseamstress/stitchery-faire-a-cozy-solo-journaling-and-sketching-game/"
+      "latePledgeUrl": "https://www.kickstarter.com/projects/storyseamstress/stitchery-faire-a-cozy-solo-journaling-and-sketching-game/",
+      "isArchived": true
     },
     {
       "slug": "hexoplanets",
@@ -1280,7 +1293,8 @@
       "isLatePledge": true,
       "latePledgeUrl": "https://www.kickstarter.com/projects/nukazombee/dino-farmers",
       "summary": "Cave people on a mission to explore new regions, sow the land, and restore the population of our old friends - dinosaurs! Solo/Coop PnP.",
-      "image": "/uploads/dino-farmers.jpg"
+      "image": "/uploads/dino-farmers.jpg",
+      "isArchived": true
     },
     {
       "slug": "bananarchy",
@@ -1351,7 +1365,8 @@
       "isLatePledge": true,
       "latePledgeUrl": "https://www.kickstarter.com/projects/galensgames/galens-games-mint-tin-series-2",
       "summary": "A series of 1-2 player games that fit inside a mint tin. Most can be learned in about 5 minutes and played in 15-20 minutes.",
-      "image": "/uploads/galens-games-mint-tin-series-2.png"
+      "image": "/uploads/galens-games-mint-tin-series-2.png",
+      "isArchived": true
     },
     {
       "slug": "shinobi-spy-and-supply",
@@ -1612,7 +1627,8 @@
       "designer": "Denis Kurdiukov",
       "publisher": "NukaZombee Games",
       "isLatePledge": true,
-      "latePledgeUrl": "https://www.kickstarter.com/projects/nukazombee/iron-protocol-exodus?ref=4ftgv4"
+      "latePledgeUrl": "https://www.kickstarter.com/projects/nukazombee/iron-protocol-exodus?ref=4ftgv4",
+      "isArchived": true
     },
     {
       "slug": "glory-driven-delving-heroes",
@@ -1636,7 +1652,8 @@
       "designer": "Charles Ward",
       "publisher": "EX FIRST GAMES",
       "isLatePledge": true,
-      "latePledgeUrl": "https://www.kickstarter.com/projects/ex1stgames/efs-the-universal-voting-game"
+      "latePledgeUrl": "https://www.kickstarter.com/projects/ex1stgames/efs-the-universal-voting-game",
+      "isArchived": true
     },
     {
       "slug": "bee-the-buzz",
@@ -1651,7 +1668,8 @@
       "latePledgeUrl": "https://www.kickstarter.com/projects/edugamingcollective/bee-the-buzz",
       "designer": "Ahmad Salahuddin",
       "publisher": "EduGaming Collective",
-      "promoDetails": "We've got an educational card game (PnP available) about native Aussie bees! It's a dexterity game where you throw or flick the bees cards to try and land on flower cards while avoiding pesticides. We're even working with scientists to get accurate scientific content on the cards!"
+      "promoDetails": "We've got an educational card game (PnP available) about native Aussie bees! It's a dexterity game where you throw or flick the bees cards to try and land on flower cards while avoiding pesticides. We're even working with scientists to get accurate scientific content on the cards!",
+      "isArchived": true
     },
     {
       "slug": "nine-nights-siege",
@@ -1803,7 +1821,8 @@
       "primaryUrl": "https://www.backerkit.com/c/projects/pulga-escapista/pinto/pre-launch",
       "isPreview": false,
       "designer": "Pulga Escapista",
-      "publisher": "GameFiesta!"
+      "publisher": "GameFiesta!",
+      "isArchived": true
     },
     {
       "slug": "folk-horror-tarots",
@@ -1855,7 +1874,8 @@
       "primaryUrl": "https://www.kickstarter.com/projects/239309591/out-of-print",
       "isLatePledge": true,
       "latePledgeUrl": "https://www.kickstarter.com/projects/239309591/out-of-print",
-      "promoDetails": "Campaign ended August 28. Late pledge available."
+      "promoDetails": "Campaign ended August 28. Late pledge available.",
+      "isArchived": true
     },
     {
       "slug": "royalty-stacks",
@@ -1880,7 +1900,8 @@
       "designer": "Stephen Hart",
       "publisher": "The Grinning Frog",
       "isLatePledge": true,
-      "latePledgeUrl": "https://www.kickstarter.com/projects/thegrinningfrog/star-marshal-the-paper-trails?ref=discover_saved_projects"
+      "latePledgeUrl": "https://www.kickstarter.com/projects/thegrinningfrog/star-marshal-the-paper-trails?ref=discover_saved_projects",
+      "isArchived": true
     },
     {
       "slug": "glitch-the-card-game",
@@ -1919,7 +1940,8 @@
       "publisher": "Rapsoda Games",
       "designer": "Raul Tomas Barrado",
       "isLatePledge": true,
-      "latePledgeUrl": "https://www.kickstarter.com/projects/rapsodagames/the-cultists-challenge"
+      "latePledgeUrl": "https://www.kickstarter.com/projects/rapsodagames/the-cultists-challenge",
+      "isArchived": true
     },
     {
       "slug": "miskatonic-expeditions",
@@ -1980,7 +2002,8 @@
       "designer": "Rory Muldoon",
       "publisher": "Postmark Games",
       "isPreOrder": true,
-      "preOrderUrl": "https://www.postmarkgames.com/master-of-coin"
+      "preOrderUrl": "https://www.postmarkgames.com/master-of-coin",
+      "isArchived": true
     },
     {
       "slug": "the-undervaults",
@@ -2041,7 +2064,8 @@
       "designer": "Samuel Francis",
       "publisher": "Samphire Games",
       "isLatePledge": true,
-      "latePledgeUrl": "https://www.kickstarter.com/projects/samphiregames/poll-and-write-clacton"
+      "latePledgeUrl": "https://www.kickstarter.com/projects/samphiregames/poll-and-write-clacton",
+      "isArchived": true
     },
     {
       "slug": "two-souls",
@@ -2277,7 +2301,7 @@
       "summary": "Race against time and travel the world like Phileas Fogg in this Roll-&-Write Print-&-Play game! No cutting required!",
       "image": "/uploads/around-the-world-in-80-dice.jpg",
       "platform": "Kickstarter",
-      "launchDate": "2026-11-24",
+      "launchDate": "2026-12-01",
       "endDate": "2026-12-08",
       "primaryUrl": "https://www.kickstarter.com/projects/twoacornsgames/around-the-world-in-80-dice",
       "publisher": "Two Acorns Games"
@@ -2475,7 +2499,7 @@
       "primaryUrl": "https://www.gamefound.com/en/projects/giza-games/biozero-tokyo",
       "isPreview": false,
       "launchDate": "2026-11-16",
-      "endDate": ""
+      "endDate": "2026-12-07"
     },
     {
       "slug": "la-familia-unfinished-business",
@@ -3165,7 +3189,7 @@
       "image": "/uploads/the-80s-vs-evil.png",
       "platform": "Kickstarter",
       "launchDate": "2026-11-24",
-      "endDate": "",
+      "endDate": "2026-12-12",
       "isPreview": false,
       "primaryUrl": "https://www.kickstarter.com/projects/jasongreeno/the80svsevil",
       "designer": "Jason Greeno",
