@@ -3383,6 +3383,32 @@
       "designer": "Dade",
       "publisher": "Dade",
       "promoDetails": ""
+    },
+    {
+      "slug": "the-tracker-wasteland-tales",
+      "title": "The Tracker: Wasteland Tales",
+      "summary": "Scavenge the ruins, face the infected and answer desperate calls for help in a wasteland where hope is hard to find.",
+      "image": "/uploads/the-tracker-wasteland-tales.jpg",
+      "platform": "Kickstarter",
+      "designer": "NukaZombee Games",
+      "designers": [
+        "NukaZombee Games"
+      ],
+      "publisher": "NukaZombee Games",
+      "publishers": [
+        "NukaZombee Games"
+      ],
+      "launchDate": "",
+      "endDate": "",
+      "isPreview": true,
+      "primaryUrl": "https://www.kickstarter.com/projects/nukazombee/the-tracker-wasteland-tales",
+      "isLatePledge": false,
+      "hasLatePledge": false,
+      "latePledgeUrl": null,
+      "isPreOrder": false,
+      "hasPreOrder": false,
+      "preOrderUrl": null,
+      "notes": []
     }
   ],
   "designers": [
@@ -4485,6 +4511,12 @@
     {
       "slug": "pantheon-games",
       "name": "Pantheon Games",
+      "bggUrl": "",
+      "bio": ""
+    },
+    {
+      "slug": "nukazombee-games-designer",
+      "name": "NukaZombee Games",
       "bggUrl": "",
       "bio": ""
     }
