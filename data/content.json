@@ -3435,6 +3435,30 @@
       "hasPreOrder": false,
       "preOrderUrl": null,
       "notes": []
+    },
+    {
+      "slug": "humanity-the-final-balance",
+      "title": "HUMANITY: The Final Balance",
+      "summary": "A war and bluffing board game with secret teams: Humans vs Robots. Print & Play plus a digital game for Windows, Linux and Android.",
+      "image": "/uploads/humanity-the-final-balance.jpg",
+      "platform": "Kickstarter",
+      "designer": "Carmelo Vadalà",
+      "designers": [
+        "Carmelo Vadalà"
+      ],
+      "publisher": "",
+      "publishers": [],
+      "launchDate": "2026-11-18",
+      "endDate": "2026-12-18",
+      "isPreview": false,
+      "primaryUrl": "https://www.kickstarter.com/projects/themeloohgames/humanity-the-final-balance/",
+      "isLatePledge": false,
+      "hasLatePledge": false,
+      "latePledgeUrl": null,
+      "isPreOrder": false,
+      "hasPreOrder": false,
+      "preOrderUrl": null,
+      "notes": []
     }
   ],
   "designers": [
@@ -4543,6 +4567,12 @@
     {
       "slug": "nukazombee-games-designer",
       "name": "NukaZombee Games",
+      "bggUrl": "",
+      "bio": ""
+    },
+    {
+      "slug": "carmelo-vadala",
+      "name": "Carmelo Vadalà",
       "bggUrl": "",
       "bio": ""
     }
