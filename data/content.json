@@ -3409,6 +3409,32 @@
       "hasPreOrder": false,
       "preOrderUrl": null,
       "notes": []
+    },
+    {
+      "slug": "croc-a-doodle-doo",
+      "title": "Croc-a-Doodle-Doo!",
+      "summary": "Be the Chicken Dinner Winner as you snap up those cluckers!!",
+      "image": "/uploads/croc-a-doodle-doo.jpg",
+      "platform": "Kickstarter",
+      "designer": "Benjamin Sperling",
+      "designers": [
+        "Benjamin Sperling"
+      ],
+      "publisher": "Roll and Write Revolution",
+      "publishers": [
+        "Roll and Write Revolution"
+      ],
+      "launchDate": "2026-11-30",
+      "endDate": "2026-12-15",
+      "isPreview": false,
+      "primaryUrl": "https://www.kickstarter.com/projects/rollnwriterevolution/croc-a-doodle-doo/",
+      "isLatePledge": false,
+      "hasLatePledge": false,
+      "latePledgeUrl": null,
+      "isPreOrder": false,
+      "hasPreOrder": false,
+      "preOrderUrl": null,
+      "notes": []
     }
   ],
   "designers": [
