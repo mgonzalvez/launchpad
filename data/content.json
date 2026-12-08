@@ -517,7 +517,7 @@
       "primaryUrl": "https://www.kickstarter.com/projects/nukazombee/the-priest-0",
       "isPreview": false,
       "designer": "Denis Kurdiukov",
-      "publisher": "NukaZombee Games",
+      "publisher": "Nuka Zombee Games",
       "isLatePledge": true,
       "latePledgeUrl": "https://www.kickstarter.com/projects/nukazombee/the-priest-0"
     },
@@ -1289,7 +1289,7 @@
       "endDate": "2026-04-15",
       "primaryUrl": "https://www.kickstarter.com/projects/nukazombee/dino-farmers",
       "designer": "Denis Kurdiukov",
-      "publisher": "NukaZombee Games",
+      "publisher": "Nuka Zombee Games",
       "isLatePledge": true,
       "latePledgeUrl": "https://www.kickstarter.com/projects/nukazombee/dino-farmers",
       "summary": "Cave people on a mission to explore new regions, sow the land, and restore the population of our old friends - dinosaurs! Solo/Coop PnP.",
@@ -1625,7 +1625,7 @@
       "endDate": "2026-06-04",
       "primaryUrl": "https://www.kickstarter.com/projects/nukazombee/iron-protocol-exodus?ref=4ftgv4",
       "designer": "Denis Kurdiukov",
-      "publisher": "NukaZombee Games",
+      "publisher": "Nuka Zombee Games",
       "isLatePledge": true,
       "latePledgeUrl": "https://www.kickstarter.com/projects/nukazombee/iron-protocol-exodus?ref=4ftgv4",
       "isArchived": true
@@ -1754,7 +1754,7 @@
       "endDate": "2026-07-13",
       "primaryUrl": "https://www.kickstarter.com/projects/nukazombee/dungeon-kings-tactical-dungeon-crawler-game?ref=c9fgm7",
       "designer": "Denis Kurdiukov",
-      "publisher": "NukaZombee Games",
+      "publisher": "Nuka Zombee Games",
       "isLatePledge": false,
       "promoDetails": "Crowdfunding project"
     },
@@ -2412,7 +2412,7 @@
       "endDate": "2026-10-17",
       "primaryUrl": "https://www.kickstarter.com/projects/nukazombee/bratva-a-russian-mafia-strategy-game",
       "designer": "Denis Kurdiukov",
-      "publisher": "NukaZombee Games"
+      "publisher": "Nuka Zombee Games"
     },
     {
       "slug": "deathmancer",
@@ -2950,7 +2950,7 @@
       "summary": "From humble mudbrick huts to epic monuments, guide your settlement to prosperity. Two-page Solo Roll & Write Print & Play Game (PnP).",
       "image": "/uploads/lands-of-legacy-egypt.jpg",
       "platform": "Kickstarter",
-      "publisher": "NukaZombee Games",
+      "publisher": "Nuka Zombee Games",
       "isPreview": false,
       "launchDate": "2026-10-27",
       "endDate": "2026-11-17",
@@ -3390,13 +3390,14 @@
       "summary": "Scavenge the ruins, face the infected and answer desperate calls for help in a wasteland where hope is hard to find.",
       "image": "/uploads/the-tracker-wasteland-tales.jpg",
       "platform": "Kickstarter",
-      "designer": "NukaZombee Games",
+      "designer": "Denis Kurdiukov",
       "designers": [
-        "NukaZombee Games"
+        "Denis Kurdiukov",
+        "Nuka Zombee Games"
       ],
-      "publisher": "NukaZombee Games",
+      "publisher": "Nuka Zombee Games",
       "publishers": [
-        "NukaZombee Games"
+        "Nuka Zombee Games"
       ],
       "launchDate": "",
       "endDate": "",
@@ -4565,12 +4566,6 @@
       "bio": ""
     },
     {
-      "slug": "nukazombee-games-designer",
-      "name": "NukaZombee Games",
-      "bggUrl": "",
-      "bio": ""
-    },
-    {
       "slug": "carmelo-vadala",
       "name": "Carmelo Vadalà",
       "bggUrl": "",
@@ -4767,12 +4762,6 @@
     {
       "slug": "nonymous-games",
       "name": "Nonymous Games",
-      "bggUrl": "",
-      "bio": ""
-    },
-    {
-      "slug": "nukazombee-games",
-      "name": "NukaZombee Games",
       "bggUrl": "",
       "bio": ""
     },
