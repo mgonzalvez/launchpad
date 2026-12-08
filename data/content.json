@@ -1,6 +1,25 @@
 {
   "projects": [
     {
+      "slug": "gallery-gambit",
+      "title": "Gallery Gambit",
+      "summary": "A deck of playing cards that is also a board game: run a gallery, draft from a shared market and build three exhibitions while outsmarting rivals. 2-5 players, about 20 minutes, with all 54 cards illustrated as original paintings.",
+      "image": "/uploads/gallery-gambit.jpg",
+      "platform": "Kickstarter",
+      "launchDate": "2026-09-28",
+      "endDate": "2026-10-21",
+      "isPreview": false,
+      "primaryUrl": "https://www.kickstarter.com/projects/stokkel/gallery-gambit",
+      "designer": "Robin Stokkel",
+      "designers": [
+        "Robin Stokkel"
+      ],
+      "publisher": "Four Suit Studio",
+      "publishers": [
+        "Four Suit Studio"
+      ]
+    },
+    {
       "slug": "like-herding-cats",
       "title": "Like Herding Cats: The Definitive Cat Herding Game",
       "summary": "Push-your-luck dinner party chaos: distract the cats with whatever they're craving, carry them upstairs, and settle all of them before the mood cards run out — your guests arrive soon.",
@@ -4604,6 +4623,12 @@
       "name": "Carmelo Vadalà",
       "bggUrl": "",
       "bio": ""
+    },
+    {
+      "slug": "robin-stokkel",
+      "name": "Robin Stokkel",
+      "bggUrl": "",
+      "bio": ""
     }
   ],
   "publishers": [
@@ -5540,6 +5565,12 @@
     {
       "slug": "charlie-mccarron",
       "name": "Charlie McCarron",
+      "bggUrl": "",
+      "bio": ""
+    },
+    {
+      "slug": "four-suit-studio",
+      "name": "Four Suit Studio",
       "bggUrl": "",
       "bio": ""
     }
