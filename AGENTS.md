@@ -100,7 +100,7 @@ When adding a new campaign:
 When creating blog posts:
 1. Gather project data from `data/content.json` (title, designer, platform, dates, `primaryUrl`).
 2. Write HTML using `PNPL.header('Blog')` / `PNPL.footer()` for consistent layout.
-3. Build a 3x3 collage with ImageMagick + Python/Pillow: resize each cell to 400x400 (`-resize 400x400^ -gravity center -extent 400x400`), add a semi-transparent black lower-third bar with the game title in white Helvetica 30pt text (Python/Pillow — ImageMagick `-annotate` requires Ghostscript which is not installed), group into 3 rows of 3 with `+append`, then stack rows vertically with `-append`. Shorten titles by stripping taglines/subtitles so they fit within 400px. Use `.png` intermediates. See `docs/create-collage.md` for full details.
+3. Build a 3x3 collage with ImageMagick + Python/Pillow. **Check the source aspect ratio first** (`identify`): most Kickstarter/Gamefound art is a 16:9 banner, and a square center crop slices the title off the artwork — use the blurred-fill method (cover-crop + Gaussian blur backdrop, whole image fitted to 400px wide on top) for wide sources and the `-resize 400x400^ -gravity center -extent 400x400` center crop only for near-square art. Add a semi-transparent black lower-third bar with the game title in white Helvetica, auto-shrinking below 30pt to fit (Python/Pillow — ImageMagick `-annotate` requires Ghostscript which is not installed), group into 3 rows of 3 with `+append`, stack rows with `-append`, then encode the deliverable as JPEG q88. Use `.png` intermediates. Shorten titles by stripping taglines/subtitles. Always render a downscaled preview and look at it before shipping. See `docs/create-collage.md` for full details.
 4. Update `blog/index.html` manually — add as first full card.
 5. Write companion `blog/facebook-post-*.txt` draft.
 6. Follow `VOICE.md` for tone guidelines.
@@ -116,8 +116,8 @@ When creating blog posts:
 
 ## Registry & provenance rule (portfolio-wide)
 
-Personal project — completely separate from Apple work.
+Personal project — completely separate from work.
 
-- `.npmrc` pins `registry=https://registry.npmjs.org`. Never let Apple's internal npm mirror (`npm.apple.com`, `artifacts.apple.com/artifactory/...`) end up in `package-lock.json`; GitHub Actions can't reach it and CI fails with `ENOTFOUND`.
+- `.npmrc` pins `registry=https://registry.npmjs.org`. This machine's default npm config points at a work-internal mirror that GitHub Actions cannot reach; never let it end up in `package-lock.json` (CI fails with `ENOTFOUND` / "Exit handler never called!").
 - Audit before pushing: `../scripts/check-registry.sh` (add `--fix` to normalize).
 - No work credentials, internal hostnames, proprietary assets, or confidential material in this repo.
