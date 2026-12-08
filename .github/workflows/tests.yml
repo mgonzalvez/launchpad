@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - name: Unit + integration tests
+        run: npm test
+      - name: Content validation
+        run: node scripts/validate-content.js
+      - name: Design-system checks
+        run: node scripts/ui-check.js
+      - name: Contrast checks
+        run: node scripts/contrast-check.js

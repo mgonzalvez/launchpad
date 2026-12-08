@@ -1,0 +1,14 @@
+{
+  "name": "launchpad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PnP Launchpad - test suite for the static site's logic (no build step, no runtime dependencies)",
+  "scripts": {
+    "test": "node --test",
+    "verify": "node scripts/validate-content.js && node scripts/ui-check.js && node scripts/contrast-check.js && npm test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "UNLICENSED"
+}
