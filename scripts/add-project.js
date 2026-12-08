@@ -6,7 +6,9 @@
  *     --title "Project Name" \
  *     --designer "Designer Name" \
  *     --publisher "Publisher Name" \
- *     --platform Kickstarter \
+ *     --platform Kickstarter \      (Kickstarter, Gamefound, Itch.io, Backerkit,
+ *                                     Indiegogo, Crowdfunding, Store, Patreon,
+ *                                     Promo, Other)
  *     --launchDate 2026-06-01 \
  *     --endDate 2026-07-01 \
  *     --image /uploads/project-name.jpg \
@@ -96,10 +98,46 @@ if (opts.endDate < opts.launchDate) {
 }
 
 // --- Validate platform ---
-const validPlatforms = ['Kickstarter', 'Indiegogo', 'Backerkit', 'Store', 'Patreon', 'Other'];
+// Mirrors the platforms actually used in data/content.json, including the ones
+// add-project.js used to reject (which forced hand-editing the JSON).
+const validPlatforms = [
+  'Kickstarter', 'Gamefound', 'Itch.io', 'Backerkit', 'Indiegogo',
+  'Crowdfunding', 'Store', 'Patreon', 'Promo', 'Other'
+];
 if (!validPlatforms.includes(opts.platform)) {
   console.error(`ERROR: Unknown platform "${opts.platform}". Valid: ${validPlatforms.join(', ')}`);
   process.exit(1);
+}
+
+// --- Reject duplicates before writing ---
+const canonical = (v) => {
+  try {
+    const u = new URL(v);
+    return `${u.hostname.toLowerCase().replace(/^www\./, '')}${u.pathname}`.replace(/\/+$/, '').toLowerCase();
+  } catch { return String(v || '').toLowerCase(); }
+};
+const titleKey = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+const dupeUrl = data.projects.find((p) => canonical(p.primaryUrl) === canonical(opts.primaryUrl));
+if (dupeUrl) {
+  console.error(`ERROR: A project already uses this URL: "${dupeUrl.title}" (slug: ${dupeUrl.slug}).`);
+  console.error('Update the existing entry instead of adding a duplicate.');
+  process.exit(1);
+}
+if (data.projects.some((p) => titleKey(p.title) === titleKey(opts.title))) {
+  console.error(`ERROR: A project with the title "${opts.title}" already exists.`);
+  process.exit(1);
+}
+
+// --- Warn about designer/publisher profiles that won't resolve to a page ---
+for (const [kind, name] of [['designer', opts.designer], ['publisher', opts.publisher]]) {
+  if (!name) continue;
+  const known = (data[kind === 'designer' ? 'designers' : 'publishers'] || []).some(
+    (e) => titleKey(e.name) === titleKey(name)
+  );
+  if (!known) {
+    console.warn(`⚠️  No ${kind} profile for "${name}" — the name will render but won't link to a profile page.`);
+  }
 }
 
 // --- Build project entry ---

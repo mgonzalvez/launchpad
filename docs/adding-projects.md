@@ -92,7 +92,9 @@ A safe CLI exists for adding projects without editing JSON by hand:
 node scripts/add-project.js --title "..." --designer "..." --publisher "..." --platform Kickstarter --launchDate YYYY-MM-DD --endDate YYYY-MM-DD --image /uploads/file.jpg --primaryUrl https://...
 ```
 
-**Limitation:** The platform list in this script is `Kickstarter, Indiegogo, Backerkit, Store, Patreon, Other` — it will reject `Gamefound`, `Itch.io`, `Crowdfunding`, `Promo`. For those platforms, edit `content.json` directly.
+**Platforms:** every platform in `content.json` is accepted — `Kickstarter, Gamefound, Itch.io, Backerkit, Indiegogo, Crowdfunding, Store, Patreon, Promo, Other`. There is no longer a reason to hand-edit the JSON for a Gamefound project.
+
+The script also refuses to write a duplicate `primaryUrl` (tracking params, `www.`, and trailing slashes are normalised before comparing) or a duplicate title, and prints a warning when a designer or publisher has no entry in `designers[]` / `publishers[]` — the name still renders, it just won't link to a profile page. Note `--publisher` is required by the script even though the field itself is optional.
 
 ---
 

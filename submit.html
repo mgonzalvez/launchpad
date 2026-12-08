@@ -90,16 +90,13 @@
         </section>
 
         <section id="submit-confirmation" class="notice success" hidden>
-          <h2>Submission Confirmed</h2>
+          <h2>Submission Received</h2>
           <p>Your submission was received and will be posted after admin approval, which may take a few hours.</p>
           <p>For extra exposure, share your project in the Weekly Promotion Post in the <a href="https://www.facebook.com/groups/pnphideaway" target="_blank" rel="noreferrer noopener">Print and Play Hideaway Facebook Group</a>.</p>
         </section>
 
-        <section class="form-panel">
-          <form id="project-submit-form" class="submission-form" action="https://formsubmit.co/mgonzalvez@gmail.com" method="POST" novalidate>
-            <input type="hidden" name="_subject" value="Launchpad submission" />
-            <input type="hidden" name="_next" id="next-url" value="" />
-            <input type="hidden" name="_captcha" value="false" />
+        <section class="form-panel" id="form-panel">
+          <form id="project-submit-form" class="submission-form" novalidate>
 
             <div class="form-grid">
               <label>
@@ -185,6 +182,7 @@
             <div id="form-error" class="notice error" hidden></div>
 
             <button type="submit" class="cta" id="submit-btn">Submit Project</button>
+            <p class="form-note">Not getting through? Email <a href="mailto:help@pnpfinder.com">help@pnpfinder.com</a> with the details instead.</p>
           </form>
         </section>
 
@@ -204,30 +202,19 @@
           }
         }
 
-        // Optional: set this to your deployed Google Apps Script Web App URL
-        // to also log submissions into Google Sheets.
-        const GOOGLE_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbylpQiyqZZ8YGbcJCoW-ORfvhw13cqf3jUT7rsOLGC_KwsotsoZwRVSqNVsTb5Bh5Z0pA/exec';
+        // Single sink: the Google Apps Script Web App appends the submission to
+        // the review sheet and notifies the admin. No third-party email relay.
+        const SUBMIT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbylpQiyqZZ8YGbcJCoW-ORfvhw13cqf3jUT7rsOLGC_KwsotsoZwRVSqNVsTb5Bh5Z0pA/exec';
+        const TIMEOUT_MS = 15000;
 
         const form = document.querySelector('#project-submit-form');
         const errorEl = document.querySelector('#form-error');
         const confirmation = document.querySelector('#submit-confirmation');
         const submitBtn = document.querySelector('#submit-btn');
-        const nextUrl = document.querySelector('#next-url');
-        if (!form || !errorEl || !confirmation || !submitBtn || !nextUrl) return;
+        const formPanel = document.querySelector('#form-panel');
+        if (!form || !errorEl || !confirmation || !submitBtn || !formPanel) return;
 
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('submitted') === '1') {
-          confirmation.hidden = false;
-        }
-
-        nextUrl.value = `${window.location.origin}${window.location.pathname}?submitted=1`;
-
-        const imageUrlInput = form.querySelector('input[name="image_url"]');
-        const startDateInput = form.querySelector('input[name="start_date"]');
-        const endDateInput = form.querySelector('input[name="end_date"]');
-        const isPreviewInput = form.querySelector('select[name="is_preview"]');
-        const latePledgeAvailableInput = form.querySelector('select[name="late_pledge_available"]');
-        const latePledgeUrlInput = form.querySelector('input[name="late_pledge_url"]');
+        let inFlight = false;
 
         const blockedHosts = [
           'drive.google.com',
@@ -240,8 +227,13 @@
         ];
 
         function setError(message) {
-          errorEl.textContent = message;
+          errorEl.textContent = message || '';
           errorEl.hidden = !message;
+        }
+
+        function field(name) {
+          const el = form.querySelector(`[name="${name}"]`);
+          return el ? String(el.value || '').trim() : '';
         }
 
         function isDirectImageUrl(value) {
@@ -257,37 +249,37 @@
           }
         }
 
-        function boolText(value) {
-          return value ? 'Yes' : 'No';
+        // Strip tracking params, fragment and trailing slash so "the same"
+        // campaign compares equal across resubmissions.
+        function canonicalUrl(value) {
+          try {
+            const u = new URL(value);
+            u.hash = '';
+            [...u.searchParams.keys()].forEach((k) => {
+              if (/^(utm_|ref$|fbclid$|gclid$)/i.test(k)) u.searchParams.delete(k);
+            });
+            return `${u.hostname.toLowerCase()}${u.pathname}`.replace(/\/+$/, '');
+          } catch {
+            return String(value || '').trim().toLowerCase();
+          }
         }
 
-        async function postToGoogleSheets() {
-          if (!GOOGLE_SHEETS_WEBHOOK_URL) return;
+        const slugify = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
-          const payload = {
-            submitted_at: new Date().toISOString(),
-            submitter_email: String(form.querySelector('input[name="submitter_email"]').value || '').trim(),
-            project_title: String(form.querySelector('input[name="project_title"]').value || '').trim(),
-            project_url: String(form.querySelector('input[name="project_url"]').value || '').trim(),
-            submission_type: String(form.querySelector('select[name="submission_type"]').value || '').trim(),
-            is_preview: String(isPreviewInput.value || 'No'),
-            start_date: String(startDateInput.value || '').trim(),
-            end_date: String(endDateInput.value || '').trim(),
-            designer: String(form.querySelector('input[name="designer"]').value || '').trim(),
-            publisher: String(form.querySelector('input[name="publisher"]').value || '').trim(),
-            late_pledge_available: String(latePledgeAvailableInput.value || '').trim(),
-            late_pledge_url: String(latePledgeUrlInput.value || '').trim(),
-            project_summary: String(form.querySelector('textarea[name="project_summary"]').value || '').trim(),
-            image_url: String(imageUrlInput.value || '').trim()
-          };
-
-          // Best-effort logging; do not block email submit if this fails.
-          await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-            mode: 'no-cors'
-          });
+        // Best-effort duplicate guard against the live catalogue. If
+        // content.json cannot be fetched we skip the check rather than block.
+        let catalogue;
+        async function loadCatalogue() {
+          if (catalogue) return catalogue;
+          try {
+            const res = await fetch('data/content.json', { cache: 'no-store' });
+            if (!res.ok) return null;
+            const data = await res.json();
+            catalogue = Array.isArray(data.projects) ? data.projects : [];
+          } catch {
+            catalogue = null;
+          }
+          return catalogue;
         }
 
         function validateForm() {
@@ -298,31 +290,25 @@
             return false;
           }
 
-          const isPreview = String(isPreviewInput.value || 'No') === 'Yes';
-          if (!isPreview && (!startDateInput.value || !endDateInput.value)) {
+          const isPreview = field('is_preview') === 'Yes';
+          if (!isPreview && (!field('start_date') || !field('end_date'))) {
             setError('Start and end dates are required unless Preview is set to Yes.');
             return false;
           }
-
-          if (startDateInput.value && endDateInput.value && endDateInput.value < startDateInput.value) {
+          if (field('start_date') && field('end_date') && field('end_date') < field('start_date')) {
             setError('End date must be on or after start date.');
             return false;
           }
-
-          const latePledgeAvailable = String(latePledgeAvailableInput.value || '');
-          const latePledgeUrl = String(latePledgeUrlInput.value || '').trim();
-          if (latePledgeAvailable === 'Yes' && !latePledgeUrl) {
+          if (field('late_pledge_available') === 'Yes' && !field('late_pledge_url')) {
             setError('Please provide a late pledge URL when late pledge is marked as available.');
             return false;
           }
 
-          const imageUrl = String(imageUrlInput.value || '').trim();
-
+          const imageUrl = field('image_url');
           if (!imageUrl) {
             setError('Please provide an image URL.');
             return false;
           }
-
           if (!isDirectImageUrl(imageUrl)) {
             setError('Image URL is not a direct public PNG/JPG/JPEG link.');
             return false;
@@ -331,25 +317,97 @@
           return true;
         }
 
+        async function findDuplicate() {
+          const projects = await loadCatalogue();
+          if (!projects) return null;
+          const url = canonicalUrl(field('project_url'));
+          const title = slugify(field('project_title'));
+          const hit = projects.find((p) => canonicalUrl(p.primaryUrl) === url)
+            || projects.find((p) => slugify(p.title) === title);
+          return hit ? hit.title : null;
+        }
+
+        function buildPayload() {
+          const clientId = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+          return {
+            client_id: clientId,
+            submitted_at: new Date().toISOString(),
+            source: 'launchpad-submit-page',
+            submitter_email: field('submitter_email'),
+            project_title: field('project_title'),
+            project_url: field('project_url'),
+            submission_type: field('submission_type'),
+            is_preview: field('is_preview') || 'No',
+            start_date: field('start_date'),
+            end_date: field('end_date'),
+            designer: field('designer'),
+            publisher: field('publisher'),
+            late_pledge_available: field('late_pledge_available'),
+            late_pledge_url: field('late_pledge_url'),
+            project_summary: field('project_summary'),
+            image_url: field('image_url')
+          };
+        }
+
+        function send() {
+          // text/plain is CORS-safelisted, so no preflight is triggered and the
+          // body arrives intact in Apps Script as e.postData.contents for
+          // JSON.parse. (application/json is NOT safelisted: under no-cors the
+          // browser drops that header, which is what made logging unreliable.)
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+          return fetch(SUBMIT_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(buildPayload()),
+            mode: 'no-cors',
+            redirect: 'follow',
+            signal: controller.signal
+          }).finally(() => clearTimeout(timer));
+        }
+
+        function showConfirmation() {
+          formPanel.hidden = true;
+          confirmation.hidden = false;
+          confirmation.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function release() {
+          inFlight = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Project';
+        }
+
         form.addEventListener('submit', async (event) => {
           event.preventDefault();
+          if (inFlight) return;
+          if (!validateForm()) return;
 
-          if (!validateForm()) {
-            return;
-          }
-
+          inFlight = true;
           submitBtn.disabled = true;
-          submitBtn.textContent = 'Submitting...';
+          submitBtn.textContent = 'Checking for duplicates…';
 
           try {
-            await postToGoogleSheets();
-          } catch (_) {
-            // Ignore logging failures and continue with email submission.
-          }
+            const duplicate = await findDuplicate();
+            if (duplicate) {
+              setError(`"${duplicate}" is already on the Launchpad. If something needs correcting, email help@pnpfinder.com rather than resubmitting.`);
+              release();
+              return;
+            }
 
-          form.submit();
+            submitBtn.textContent = 'Submitting…';
+            await send();
+            showConfirmation();
+          } catch (err) {
+            const aborted = err && err.name === 'AbortError';
+            setError(aborted
+              ? 'That took too long, so it may or may not have gone through. If nothing lands within a few hours, email help@pnpfinder.com — or press Submit to try again.'
+              : 'Could not reach the server. Check your connection and press Submit to try again.');
+            release();
+          }
         });
       })();
-    </script>
-  </body>
+    </script>  </body>
 </html>
