@@ -351,21 +351,43 @@
           };
         }
 
-        function send() {
+        async function send() {
           // text/plain is CORS-safelisted, so no preflight is triggered and the
           // body arrives intact in Apps Script as e.postData.contents for
-          // JSON.parse. (application/json is NOT safelisted: under no-cors the
-          // browser drops that header, which is what made logging unreliable.)
+          // JSON.parse. (application/json is NOT safelisted: the browser would
+          // drop that header.) The Apps Script response is readable
+          // cross-origin, so unlike a no-cors request we can report the real
+          // outcome instead of guessing.
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-          return fetch(SUBMIT_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(buildPayload()),
-            mode: 'no-cors',
-            redirect: 'follow',
-            signal: controller.signal
-          }).finally(() => clearTimeout(timer));
+          try {
+            const res = await fetch(SUBMIT_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(buildPayload()),
+              mode: 'cors',
+              redirect: 'follow',
+              signal: controller.signal
+            });
+            let body = null;
+            try {
+              body = await res.json();
+            } catch (_err) {
+              // reached the server but the reply was not JSON
+            }
+            if (!res.ok) {
+              return { delivered: false, definite: true, reason: `the server responded with HTTP ${res.status}` };
+            }
+            if (body && body.ok === true) {
+              return { delivered: true, definite: true, duplicate: Boolean(body.duplicate) };
+            }
+            if (body && body.ok === false) {
+              return { delivered: false, definite: true, reason: body.error || 'the server rejected the submission' };
+            }
+            return { delivered: false, definite: false, reason: 'an unexpected reply' };
+          } finally {
+            clearTimeout(timer);
+          }
         }
 
         function showConfirmation() {
@@ -398,12 +420,36 @@
             }
 
             submitBtn.textContent = 'Submitting…';
-            await send();
-            showConfirmation();
+            const result = await send();
+
+            if (result.delivered && !result.duplicate) {
+              showConfirmation();
+              return;
+            }
+            if (result.delivered && result.duplicate) {
+              // The server already has this campaign on file.
+              setError('This project is already in the review queue, so nothing new was added. If something needs correcting, email help@pnpfinder.com.');
+              release();
+              return;
+            }
+            if (result.definite) {
+              // We have a real answer from the server: nothing was saved.
+              setError(`Could not submit: ${result.reason}. Nothing was saved — press Submit to try again, or email help@pnpfinder.com.`);
+              release();
+              return;
+            }
+            // No readable answer (network drop, CORS failure, timeout or a
+            // non-JSON reply). The request may still have landed, so do not
+            // claim either way.
+            setError('Could not confirm what happened, so the submission may or may not have gone through. If nothing lands within a few hours, email help@pnpfinder.com — or press Submit to try again.');
+            release();
           } catch (err) {
+            // send() rejects on an offline client, a CORS failure or the
+            // AbortController timeout. None of these tell us whether the
+            // server saw the request, so the wording must not promise either.
             const aborted = err && err.name === 'AbortError';
             setError(aborted
-              ? 'That took too long, so it may or may not have gone through. If nothing lands within a few hours, email help@pnpfinder.com — or press Submit to try again.'
+              ? 'That took too long, so the submission may or may not have gone through. If nothing lands within a few hours, email help@pnpfinder.com — or press Submit to try again.'
               : 'Could not reach the server. Check your connection and press Submit to try again.');
             release();
           }

@@ -22,11 +22,14 @@ The old flow had three failure modes stacked on top of each other:
    `catch {}` swallowed the rest. If `doPost` read `e.parameter.*` instead of
    parsing `e.postData.contents`, rows were appended blank.
 
-The Apps Script endpoint sends **no CORS headers at all** — an OPTIONS preflight
-returns `allow: HEAD, GET, POST` with no `access-control-allow-origin`. That is
-why the client must use `no-cors`, and it is the one thing a Worker would fix
-(a Worker can return real CORS headers, so the page could show genuine success
-or failure — see "Upgrade path" below).
+**A note on CORS, since it is easy to get wrong.** Probing only the OPTIONS
+preflight is misleading: it returns `allow: HEAD, GET, POST` with no
+`access-control-allow-origin`, which makes it look like the endpoint cannot do
+CORS. It can. The POST responds `302` **with** `access-control-allow-origin: *`,
+and the `script.googleusercontent.com` hop the browser follows afterwards is
+readable too. Verified in headless Chrome: `mode: 'cors'` yields
+`status: 200, type: 'cors'` and a readable JSON body. So the client uses `cors`
+and reports the real outcome — see "Response handling" below.
 
 ## Current behaviour
 
@@ -35,11 +38,26 @@ or failure — see "Upgrade path" below).
 - 15s timeout via `AbortController`.
 - Client-side duplicate guard against live `data/content.json` before sending
   (URL is canonicalised: `www.`, tracking params, trailing slash stripped).
-- Failure and timeout show a real error and re-enable the button. **The success
-  screen is never shown unless the request settled.** Timeout says "may or may
-  not have gone through" because with an opaque response we genuinely can't tell.
 - `client_id` (a UUID) is sent with every submission so the server can dedupe
   double-clicks.
+
+## Response handling
+
+Because the response is readable, the page distinguishes what it actually knows:
+
+| Server said | What the visitor sees |
+|---|---|
+| `{ok: true}` | "Submission Received" confirmation |
+| `{ok: true, duplicate: true}` | "already in the review queue" — no false success |
+| `{ok: false, error: "..."}` | "Could not submit: *reason*. **Nothing was saved**" |
+| HTTP error status | same, with the status code |
+| 200 but non-JSON body | the honest hedge (see below) |
+| offline / CORS failure / timeout | the honest hedge |
+
+The hedge is only shown when there is genuinely no answer. In those cases the
+request may still have reached Apps Script, so the copy says "may or may not
+have gone through" rather than claiming either way. A definite answer never
+hedges, and the hedge never claims success.
 
 ## The `doPost` to paste into your Apps Script
 
@@ -205,8 +223,8 @@ function notify_(body) {
 }
 
 function json(obj) {
-  // The browser can't read this under no-cors, but it makes the endpoint
-  // directly testable with curl.
+  // The browser reads this to decide what to tell the visitor, and it
+  // makes the endpoint directly testable with curl.
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
 }
@@ -237,19 +255,16 @@ Drives `submit.html` in headless chromium and stubs/blocks the endpoint, so it
 never writes to your sheet. Checks validation, the duplicate guard, the
 `text/plain` content type, and that failure/timeout never fake a success screen.
 
-## Upgrade path (if it's still flaky)
+## Remaining upside of a Worker
 
-The remaining weakness is that `no-cors` makes the response opaque, so the page
-can confirm the request *settled* but not that it *succeeded*. A Cloudflare
-Worker (you already run Cloudflare for gonzhome.us) removes that:
+The response-reading problem is solved. A Cloudflare Worker would still buy:
 
-- real CORS headers → the page can show "Submitted ✓" or a genuine error
-- a GitHub PAT in a Worker **secret** instead of a public write endpoint
 - Turnstile + rate limiting for abuse
-- submissions land as GitHub Issues, so nothing can be junked like email
+- submissions landing as GitHub Issues rather than only a sheet row
+- a GitHub PAT in a Worker **secret** instead of a public write endpoint
 
-That needs a one-time `wrangler login` and a Turnstile widget, which is why it
-wasn't done in this pass.
+It needs a one-time `wrangler login` and a Turnstile widget. Nothing here is
+blocked on it.
 
 ## Triage endpoint (optional)
 

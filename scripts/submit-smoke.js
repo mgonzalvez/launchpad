@@ -65,13 +65,17 @@ const check = (name, ok, detail = '') => {
   if (!ok) failures++;
 };
 
-// Installed before any page script runs. Records every fetch and, depending on
-// mode, resolves it, rejects it, or aborts it. `passThrough` lets data/content.json
-// load normally so the duplicate guard has real data.
+// Installed before any page script runs. Records every fetch to the submit
+// endpoint and replies according to window.__mode, so each branch of the
+// response handling can be exercised without touching the real sheet.
 const STUB = `
   window.__sent = [];
   window.__mode = 'ok';
   const realFetch = window.fetch.bind(window);
+  const json = (obj, status) => new Response(JSON.stringify(obj), {
+    status: status || 200,
+    headers: { 'Content-Type': 'application/json' }
+  });
   window.fetch = async function (input, init) {
     const url = typeof input === 'string' ? input : (input && input.url) || '';
     if (url.indexOf('script.google.com') !== -1) {
@@ -82,11 +86,15 @@ const STUB = `
         mode: (init && init.mode) || null,
         body: (init && init.body) || null
       });
-      if (window.__mode === 'reject') throw new TypeError('Failed to fetch');
-      if (window.__mode === 'abort') {
-        const e = new Error('aborted'); e.name = 'AbortError'; throw e;
+      switch (window.__mode) {
+        case 'reject':   throw new TypeError('Failed to fetch');
+        case 'abort':    { const e = new Error('aborted'); e.name = 'AbortError'; throw e; }
+        case 'dup':      return json({ ok: true, duplicate: true, row: 42 });
+        case 'rejected': return json({ ok: false, error: 'busy' });
+        case 'http500':  return new Response('server blew up', { status: 500 });
+        case 'nonjson':  return new Response('<html>not json</html>', { status: 200 });
+        default:         return json({ ok: true, row: 42 });
       }
-      return new Response('opaque', { status: 200, type: 'opaque' });
     }
     return realFetch(input, init);
   };
@@ -254,6 +262,8 @@ const STUB = `
     check('sends exactly one request to the endpoint', s.sent === 1, `sent=${s.sent}`);
     check('uses CORS-safelisted text/plain (no preflight)',
       !!meta && /^text\/plain/.test(meta.contentType || ''), meta && meta.contentType);
+    check('reads the response (mode: cors, not no-cors)',
+      !!meta && meta.mode === 'cors', meta && meta.mode);
     check('payload is valid JSON with client_id',
       !!meta && (() => { try { const b = JSON.parse(meta.body); return !!b.client_id && !!b.project_title; } catch { return false; } })());
     check('shows confirmation and hides the form', s.confirmed && s.panelHidden);
@@ -278,6 +288,35 @@ const STUB = `
     s = await submit();
     check('timeout shows the "may or may not have gone through" copy',
       s.errorShown && !s.confirmed && /may or may not/i.test(s.error), s.error);
+
+    // ── 7. Server answered: definite outcomes must be reported plainly ──
+    const reload = async (mode) => {
+      await send('Page.navigate', { url: pageUrl });
+      await sleep(1200);
+      await js(`window.__mode='${mode}'; window.__sent=[];`);
+      await fill({});
+      return submit();
+    };
+
+    let d = await reload('rejected');
+    check('ok:false reports a definite failure, not a hedge',
+      d.errorShown && !d.confirmed && /Nothing was saved/.test(d.error) && !/may or may not/i.test(d.error), d.error);
+    check('  and surfaces the server error', /busy/.test(d.error), d.error);
+
+    d = await reload('http500');
+    check('HTTP 500 is a definite failure',
+      d.errorShown && !d.confirmed && /HTTP 500/.test(d.error) && /Nothing was saved/.test(d.error), d.error);
+
+    d = await reload('nonjson');
+    check('a 200 with a non-JSON body falls back to the honest hedge',
+      d.errorShown && !d.confirmed && /may or may not/i.test(d.error), d.error);
+
+    d = await reload('dup');
+    check('a server-side duplicate is reported as already queued',
+      d.errorShown && !d.confirmed && /already in the review queue/i.test(d.error), d.error);
+
+    d = await reload('ok');
+    check('ok:true shows the confirmation', d.confirmed && !d.errorShown, d.error);
 
     console.log(failures ? `\n\x1b[31m${failures} submit-smoke check(s) failed\x1b[0m` : '\n\x1b[32mall submit-smoke checks passed\x1b[0m');
     cleanup();
