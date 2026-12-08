@@ -1,6 +1,25 @@
 {
   "projects": [
     {
+      "slug": "like-herding-cats",
+      "title": "Like Herding Cats: The Definitive Cat Herding Game",
+      "summary": "Push-your-luck dinner party chaos: distract the cats with whatever they're craving, carry them upstairs, and settle all of them before the mood cards run out — your guests arrive soon.",
+      "image": "/uploads/like-herding-cats.png",
+      "platform": "Kickstarter",
+      "launchDate": "2027-02-15",
+      "endDate": "2027-03-17",
+      "isPreview": false,
+      "primaryUrl": "https://www.kickstarter.com/projects/dcq/like-herding-cats-the-definitive-cat-herding-game",
+      "designer": "Ben Morayta",
+      "designers": [
+        "Ben Morayta"
+      ],
+      "publisher": "RNC Games",
+      "publishers": [
+        "RNC Games"
+      ]
+    },
+    {
       "slug": "streets-of-rollburg",
       "title": "Streets of Rollburg",
       "summary": "Build a medieval town from the ground up in this strategic roll and write game of resource management and city planning.",
@@ -3803,8 +3822,8 @@
       "bio": ""
     },
     {
-      "slug": "benjamin-morayta-franklin",
-      "name": "Benjamin Morayta Franklin",
+      "slug": "ben-morayta",
+      "name": "Ben Morayta",
       "bggUrl": "",
       "bio": ""
     },
