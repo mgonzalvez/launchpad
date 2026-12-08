@@ -19,6 +19,9 @@
 
 const fs = require('fs');
 const path = require('path');
+// Status comes from assets/app.js via the shared loader — no local copy to drift.
+const { projectStatus } = require('./lib/status');
+
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA = path.join(ROOT, 'data', 'content.json');
@@ -30,33 +33,6 @@ const includeArchived = args.includes('--all');
 const verbose = args.includes('--verbose');
 const concArg = args.find((a) => a.startsWith('--concurrency='));
 const concurrency = Math.max(1, Number(concArg ? concArg.split('=')[1] : 6) || 6);
-
-// ── Status computation (mirrors assets/app.js projectStatus) ─────
-
-const hasIsoDate = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
-const parseTime = (t) => (/^\d{2}:\d{2}$/.test(String(t || '')) ? String(t).split(':') : null);
-const parseDateTime = (date, time, kind) => {
-  const parts = parseTime(time);
-  if (!hasIsoDate(date)) return null;
-  const hh = parts ? parts[0] : kind === 'start' ? '00' : '23';
-  const mm = parts ? parts[1] : kind === 'start' ? '00' : '59';
-  return new Date(`${date}T${hh}:${mm}:${kind === 'start' ? '00' : '59'}`);
-};
-const addHours = (d, h) => new Date(d.getTime() + h * 3600 * 1000);
-
-function projectStatus(p, now = new Date()) {
-  if (p.isPreview || (!hasIsoDate(p.launchDate) && !hasIsoDate(p.endDate))) return 'preview';
-  if (p.isArchived) return 'archived';
-  const launch = parseDateTime(p.launchDate, p.launchTime, 'start') || now;
-  const end = addHours(parseDateTime(p.endDate, p.endTime, 'end') || now, 24);
-  if (launch > now) return 'upcoming';
-  if (end < now) {
-    if (p.isLatePledge || p.hasLatePledge || p.latePledgeUrl) return 'late-pledge';
-    if (p.isPreOrder || p.hasPreOrder || p.preOrderUrl) return 'pre-order';
-    return 'archived';
-  }
-  return p.isPromo ? 'promo' : 'live';
-}
 
 // ── Helpers ──────────────────────────────────────────────────────
 

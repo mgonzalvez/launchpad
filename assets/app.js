@@ -976,6 +976,8 @@ window.PNPL = {
   daySeed,
   seededShuffle,
   parseDate,
+  parseProjectDateTime,
+  hasIsoDate,
   escapeHtml,
   withBase,
   slugify,

@@ -113,4 +113,6 @@ module.exports = {
   projectIsJustLaunched: (...a) => load().projectIsJustLaunched(...a),
   projectIsEndingSoon: (...a) => load().projectIsEndingSoon(...a),
   formatProjectDateLabel: (...a) => load().formatProjectDateLabel(...a),
+  parseProjectDateTime: (...a) => load().parseProjectDateTime(...a),
+  hasIsoDate: (...a) => load().hasIsoDate(...a),
 };

@@ -94,55 +94,13 @@ function isValidDate(v) {
   return mo >= 1 && mo <= 12 && day >= 1 && day <= 31;
 }
 
-function parseTimeParts(value) {
-  const m = String(value || '').match(/^(\d{1,2}):(\d{2})$/);
-  if (!m) return null;
-  const hours = Number(m[1]);
-  const minutes = Number(m[2]);
-  if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) return null;
-  return { hours, minutes };
-}
-
-// Mirrors assets/app.js so the script's idea of "status" is the site's idea.
-function parseProjectDateTime(dateValue, timeValue, fallback = 'midday') {
-  if (!hasIsoDate(dateValue)) return new Date(dateValue);
-  const m = String(dateValue).match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  const parts = parseTimeParts(timeValue);
-  let hours = 12;
-  let minutes = 0;
-  if (parts) {
-    hours = parts.hours;
-    minutes = parts.minutes;
-  } else if (fallback === 'start') {
-    hours = 0;
-    minutes = 0;
-  } else if (fallback === 'end') {
-    hours = 23;
-    minutes = 59;
-  }
-  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), hours, minutes, 0, 0);
-}
+// Status and campaign-date parsing come from assets/app.js through the shared
+// loader, so this auditor's idea of "status" is literally the site's idea
+// rather than a hand-maintained copy that can drift.
+const { projectStatus, parseProjectDateTime } = require('./lib/status');
 
 function addHours(d, h) {
   return new Date(d.getTime() + h * 3600000);
-}
-
-function siteStatus(p, now = new Date()) {
-  const isPreview = Boolean(p.isPreview) || (!hasIsoDate(p.launchDate) && !hasIsoDate(p.endDate));
-  if (isPreview) return 'preview';
-  if (p.isArchived) return 'archived';
-  const launch = parseProjectDateTime(p.launchDate, p.launchTime, 'start');
-  const end = addHours(parseProjectDateTime(p.endDate, p.endTime, 'end'), 24); // 24h timezone grace
-  const hasLatePledge = Boolean(p.isLatePledge || p.hasLatePledge || p.latePledgeUrl);
-  const hasPreOrder = Boolean(p.isPreOrder || p.hasPreOrder || p.preOrderUrl);
-  if (launch > now) return 'upcoming';
-  if (end < now) {
-    if (hasLatePledge) return 'late-pledge';
-    if (hasPreOrder) return 'pre-order';
-    return 'archived';
-  }
-  if (p.isPromo) return 'promo';
-  return 'live';
 }
 
 function daysBetween(a, b) {
@@ -495,7 +453,7 @@ async function resolveProject(project) {
 
 // ── Diff engine ────────────────────────────────────────────────────────────────
 function audit(project, evidence, now) {
-  const status = siteStatus(project, now);
+  const status = projectStatus(project, now);
   const changes = [];
   const notes = [];
   let kind = 'ok';
@@ -698,7 +656,7 @@ async function main() {
   }
   if (PLATFORM_FILTER) projects = projects.filter((p) => (p.platform || '').toLowerCase() === PLATFORM_FILTER.toLowerCase());
   if (!ALL_STATUSES) {
-    projects = projects.filter((p) => STATUS_FILTER.includes(siteStatus(p, now)));
+    projects = projects.filter((p) => STATUS_FILTER.includes(projectStatus(p, now)));
   }
   if (LIMIT) projects = projects.slice(0, LIMIT);
 
@@ -715,7 +673,7 @@ async function main() {
         const evidence = await resolveProject(project);
         results.push({ project, evidence, audit: audit(project, evidence, now) });
       } catch (e) {
-        results.push({ project, evidence: { state: 'unknown', note: e.message }, audit: { status: siteStatus(project, now), kind: 'error', changes: [], notes: [e.message], evidence: {} } });
+        results.push({ project, evidence: { state: 'unknown', note: e.message }, audit: { status: projectStatus(project, now), kind: 'error', changes: [], notes: [e.message], evidence: {} } });
       }
     }
   }
