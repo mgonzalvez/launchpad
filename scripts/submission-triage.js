@@ -53,6 +53,20 @@ const isImage = (v) => {
 };
 const slugify = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+// Sheets stores date cells as real Date objects, so the endpoint returns
+// "2026-02-02T08:00:00.000Z" rather than "2026-02-02". Normalise the date
+// fields so downstream ISO checks are not fooled.
+function normaliseDateFields(list) {
+  for (const s of list) {
+    for (const key of ['start_date', 'end_date']) {
+      const v = String(s[key] || '');
+      const m = v.match(/^(\d{4}-\d{2}-\d{2})/);
+      if (m) s[key] = m[1];
+    }
+  }
+  return list;
+}
+
 // ── load submissions ──────────────────────────────────────────────
 
 async function loadSubmissions() {
@@ -96,19 +110,6 @@ function classify(subs, projects) {
     if (seen.has(key)) continue;          // same campaign submitted repeatedly
     seen.add(key);
 
-    const problems = [];
-    if (!String(s.project_title || '').trim()) problems.push('no title');
-    if (!String(s.project_url || '').trim()) problems.push('no URL');
-    if (!isImage(s.image_url)) problems.push('image_url is not a direct image link');
-    const preview = String(s.is_preview) === 'Yes';
-    if (!preview && (!iso(s.start_date) || !iso(s.end_date))) problems.push('dates missing');
-    if (iso(s.start_date) && iso(s.end_date) && s.end_date < s.start_date) problems.push('end date before start');
-    if (!String(s.designer || '').trim()) problems.push('no designer');
-    if (problems.length) {
-      invalid.push({ s, problems });
-      continue;
-    }
-
     const urlHit = byUrl.get(canon(s.project_url));
     const titleHit = byTitle.get(titleKey(s.project_title));
     if (urlHit || titleHit) {
@@ -125,6 +126,22 @@ function classify(subs, projects) {
         conflicts.push('matched on title but not URL');
       }
       listed.push({ s, existing, conflicts });
+      continue;
+    }
+
+    // Only genuinely new submissions get validity-checked. A row that is
+    // already on the site needs no image or dates from us — reporting it as
+    // "needs attention" is pure noise.
+    const problems = [];
+    if (!String(s.project_title || '').trim()) problems.push('no title');
+    if (!String(s.project_url || '').trim()) problems.push('no URL');
+    if (!isImage(s.image_url)) problems.push('image_url is not a direct image link');
+    const preview = String(s.is_preview) === 'Yes';
+    if (!preview && (!iso(s.start_date) || !iso(s.end_date))) problems.push('dates missing');
+    if (iso(s.start_date) && iso(s.end_date) && s.end_date < s.start_date) problems.push('end date before start');
+    if (!String(s.designer || '').trim()) problems.push('no designer');
+    if (problems.length) {
+      invalid.push({ s, problems });
       continue;
     }
 
@@ -234,7 +251,7 @@ function markdown(r, fetchedAt) {
 (async () => {
   let subs, projects, result, err = null;
   try {
-    subs = await loadSubmissions();
+    subs = normaliseDateFields(await loadSubmissions());
     projects = JSON.parse(fs.readFileSync(DATA, 'utf8')).projects || [];
     result = classify(subs, projects);
   } catch (e) {
