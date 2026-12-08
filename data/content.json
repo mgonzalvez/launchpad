@@ -1,6 +1,21 @@
 {
   "projects": [
     {
+      "slug": "streets-of-rollburg",
+      "title": "Streets of Rollburg",
+      "summary": "Build a medieval town from the ground up in this strategic roll and write game of resource management and city planning.",
+      "image": "/uploads/streets-of-rollburg.jpg",
+      "platform": "Kickstarter",
+      "launchDate": "2026-12-07",
+      "endDate": "2026-12-20",
+      "isPreview": false,
+      "primaryUrl": "https://www.kickstarter.com/projects/964821646/streets-of-rollburg",
+      "publisher": "Carrotpen",
+      "publishers": [
+        "Carrotpen"
+      ]
+    },
+    {
       "slug": "the-kings-charter",
       "title": "The King's Charter",
       "summary": "Strategic polyomino roll-and-write medieval city builder for 1 to 4+ players with 9 asymmetric player roles and a 4-week solo campaign.",
