@@ -35,7 +35,7 @@ jobs:
           SUBMISSIONS_URL: ${{ vars.SUBMISSIONS_WEBHOOK_URL }}
           SUBMISSIONS_TOKEN: ${{ secrets.SUBMISSIONS_TRIAGE_TOKEN }}
         run: |
-          node scripts/submission-triage.js --out triage.md | head -5
+          node scripts/submission-triage.js --out=triage.md | head -5
           echo "---"
           cat triage.md | sed -n '1,3p'
 

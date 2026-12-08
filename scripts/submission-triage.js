@@ -27,8 +27,12 @@ const DATA = path.join(ROOT, 'data', 'content.json');
 
 const args = process.argv.slice(2);
 const arg = (name) => {
-  const hit = args.find((a) => a.startsWith(`--${name}=`));
-  return hit ? hit.slice(name.length + 3) : null;
+  const eq = args.find((a) => a.startsWith(`--${name}=`));
+  if (eq) return eq.slice(name.length + 3);
+  // also accept the space-separated form: --out report.md
+  const i = args.indexOf(`--${name}`);
+  if (i !== -1 && args[i + 1] && !args[i + 1].startsWith('--')) return args[i + 1];
+  return null;
 };
 const asJson = args.includes('--json');
 const inPath = arg('in');
@@ -80,13 +84,26 @@ async function loadSubmissions() {
 
   const url = process.env.SUBMISSIONS_URL;
   if (!url) throw new Error('SUBMISSIONS_URL is not set (or pass --in=file.json)');
-  const headers = { Accept: 'application/json' };
-  if (process.env.SUBMISSIONS_TOKEN) headers['X-Triage-Token'] = process.env.SUBMISSIONS_TOKEN;
+  // Apps Script exposes query parameters via e.parameter but NOT custom
+  // request headers, so the token has to travel in the URL.
+  const target = process.env.SUBMISSIONS_TOKEN
+    ? `${url}${url.includes('?') ? '&' : '?'}key=${encodeURIComponent(process.env.SUBMISSIONS_TOKEN)}`
+    : url;
 
-  const res = await fetch(url, { headers, redirect: 'follow' });
+  const res = await fetch(target, { headers: { Accept: 'application/json' }, redirect: 'follow' });
   if (!res.ok) throw new Error(`submission endpoint returned HTTP ${res.status}`);
-  const body = await res.json();
-  if (!body || !Array.isArray(body.submissions)) throw new Error('endpoint did not return {submissions: []}');
+  const text = await res.text();
+  let body;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    throw new Error(`endpoint returned non-JSON (first 120 chars): ${text.slice(0, 120)}`);
+  }
+  if (!body || !Array.isArray(body.submissions)) {
+    throw new Error(`endpoint returned no submissions array` +
+      (body && body.error ? ` — endpoint said: "${body.error}"` : '') +
+      ` — is TRIAGE_TOKEN set in Apps Script and does the URL match?`);
+  }
   return body.submissions;
 }
 
