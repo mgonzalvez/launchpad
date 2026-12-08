@@ -352,11 +352,11 @@ function statusBadge(status, p = null, now = new Date()) {
   }
   if (status === 'late-pledge') {
     const lpUrl = p?.latePledgeUrl ? String(p.latePledgeUrl) : withBase('archive.html');
-    return `<a class="badge-link" href="${lpUrl}" target="_blank" rel="noreferrer noopener"><span class="badge late-pledge">LATE PLEDGE</span></a>`;
+    return `<a class="badge-link" href="${escapeHtml(lpUrl)}" target="_blank" rel="noreferrer noopener"><span class="badge late-pledge">LATE PLEDGE</span></a>`;
   }
   if (status === 'pre-order') {
     const poUrl = p?.preOrderUrl ? String(p.preOrderUrl) : withBase('archive.html');
-    return `<a class="badge-link" href="${poUrl}" target="_blank" rel="noreferrer noopener"><span class="badge pre-order">PRE-ORDER</span></a>`;
+    return `<a class="badge-link" href="${escapeHtml(poUrl)}" target="_blank" rel="noreferrer noopener"><span class="badge pre-order">PRE-ORDER</span></a>`;
   }
   return `<span class="badge archived">Ended</span>`;
 }
@@ -494,7 +494,7 @@ function projectCard(p, options = {}) {
   return `
     <article class="card card-click${compact ? ' compact' : ''}${compactView ? ' compact-view' : ''}" data-url="${cardUrl}">
       <a class="smart-image-frame" href="${cardUrl}" target="_blank" rel="noreferrer noopener">
-        <img src="${withBase(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" data-smart-fit${p.imagePosition ? ` data-img-pos="${String(p.imagePosition).replace(/"/g, '&quot;')}"` : ''} />
+        <img src="${escapeHtml(withBase(p.image))}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" data-smart-fit${p.imagePosition ? ` data-img-pos="${String(p.imagePosition).replace(/"/g, '&quot;')}"` : ''} />
       </a>
       <div class="card-body">
         <div class="card-top-row">
@@ -537,7 +537,7 @@ function projectTile(p) {
   return `
     <article class="tile tile-click" data-url="${tileUrl}">
       <a class="tile-image-link smart-image-frame" href="${tileUrl}" target="_blank" rel="noreferrer noopener">
-        <img src="${withBase(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" data-smart-fit${p.imagePosition ? ` data-img-pos="${String(p.imagePosition).replace(/"/g, '&quot;')}"` : ''} />
+        <img src="${escapeHtml(withBase(p.image))}" alt="${escapeHtml(p.title)}" loading="lazy" decoding="async" data-smart-fit${p.imagePosition ? ` data-img-pos="${String(p.imagePosition).replace(/"/g, '&quot;')}"` : ''} />
       </a>
       <div class="tile-body">
         <div class="tile-top-row">
@@ -976,6 +976,7 @@ window.PNPL = {
   daySeed,
   seededShuffle,
   parseDate,
+  escapeHtml,
   withBase,
   slugify,
   enrichProjects,

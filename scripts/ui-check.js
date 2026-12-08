@@ -366,6 +366,52 @@ for (const page of ['index.html', 'live.html', 'upcoming.html', 'preview.html', 
 }
 check('HTML index.html: launch alert copy is plural-aware', /campaigns went live today/.test(reads('index.html')));
 
+// ── XSS: content.json fields must never be interpolated raw ───────
+// Every value from content.json ends up inside innerHTML, so an interpolation
+// that is not wrapped in escapeHtml() is an attribute-breakout / script-
+// injection vector. Submissions feed these fields, so this matters.
+//
+// Only DIRECT interpolations are matched — ${p.image}, ${withBase(p.image)} —
+// so passing a field as an argument to an escaping helper (personLink) is not
+// flagged.
+{
+  const FIELDS = ['image', 'title', 'summary', 'primaryUrl', 'latePledgeUrl', 'preOrderUrl', 'designer', 'publisher'];
+  const files = ['assets/app.js', 'assets/search.js',
+    ...fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'))];
+
+  const bare = (f) => new RegExp(`\\$\\{\\s*(?:PNPL\\.)?p\\.${f}\\s*\\}`);
+  const bareWb = (f) => new RegExp(`\\$\\{\\s*(?:PNPL\\.)?withBase\\(\\s*p\\.${f}\\s*\\)\\s*\\}`);
+  const safePlain = (f) => new RegExp(`escapeHtml\\(\\s*(?:PNPL\\.)?p\\.${f}\\s*\\)`);
+  const safeWb = (f) => new RegExp(`escapeHtml\\(\\s*(?:PNPL\\.)?withBase\\(\\s*p\\.${f}\\s*\\)\\s*\\)`);
+
+  const offenders = [];
+  let scanned = 0;
+  for (const rel of files) {
+    let src;
+    try { src = reads(rel); } catch { continue; }
+    scanned++;
+    src.split('\n').forEach((line, i) => {
+      for (const f of FIELDS) {
+        const direct = bare(f).test(line) || bareWb(f).test(line);
+        if (!direct) continue;
+        if (safePlain(f).test(line) || safeWb(f).test(line)) continue;
+        offenders.push(`${rel}:${i + 1}  p.${f}`);
+      }
+    });
+  }
+  check('no unescaped content.json interpolation into HTML',
+    offenders.length === 0, `${scanned} files scanned${offenders.length ? ' — ' + offenders.slice(0, 6).join(' | ') : ''}`);
+
+  // Positive control: the guard must actually catch the pattern it protects against.
+  const sample = '<img src="${withBase(p.image)}" />';
+  const caught = bareWb('image').test(sample) && !safeWb('image').test(sample);
+  const fixed = '<img src="${escapeHtml(withBase(p.image))}" />';
+  check('XSS guard detects and accepts the right patterns', caught && safeWb('image').test(fixed));
+
+  check('PNPL.escapeHtml is exported for inline page scripts',
+    /\n\s{2}escapeHtml,/.test(reads('assets/app.js')));
+}
+
 // ── Report ──────────────────────────────────────────────────────
 
 let failed = 0;

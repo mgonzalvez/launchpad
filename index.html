@@ -97,13 +97,13 @@
             }
             return `
               <article class="carousel-slide ${idx === 0 ? 'active' : ''}" data-index="${idx}">
-                <a class="smart-image-frame" href="${p.primaryUrl}" target="_blank" rel="noreferrer">
-                  <img src="${PNPL.withBase(p.image)}" alt="${p.title}" loading="${idx === 0 ? 'eager' : 'lazy'}" data-smart-fit${p.imagePosition ? ` data-img-pos="${String(p.imagePosition).replace(/"/g, '&quot;')}"` : ''} />
+                <a class="smart-image-frame" href="${PNPL.escapeHtml(p.primaryUrl)}" target="_blank" rel="noreferrer">
+                  <img src="${PNPL.escapeHtml(PNPL.withBase(p.image))}" alt="${PNPL.escapeHtml(p.title)}" loading="${idx === 0 ? 'eager' : 'lazy'}" data-smart-fit${p.imagePosition ? ` data-img-pos="${String(p.imagePosition).replace(/"/g, '&quot;')}"` : ''} />
                 </a>
                 <div class="carousel-overlay">
                   ${badge}
-                  <h2>${p.title}</h2>
-                  <p>${p.summary}</p>
+                  <h2>${PNPL.escapeHtml(p.title)}</h2>
+                  <p>${PNPL.escapeHtml(p.summary)}</p>
                 </div>
               </article>
             `;
