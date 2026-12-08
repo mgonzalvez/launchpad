@@ -80,19 +80,22 @@ function doPost(e) {
     // Dedupe: same client_id (double-click) or same project URL.
     var last = sheet.getLastRow();
     if (last > 1) {
-      var ids = sheet.getRange(2, COLUMNS.indexOf('client_id') + 1, last - 1, 1).map(String);
-      var urls = sheet.getRange(2, COLUMNS.indexOf('project_url') + 1, last - 1, 1)
-                   .map(function (r) { return [canonicalUrl_(r[0])]; });
+      var idCol = sheet.getRange(2, COLUMNS.indexOf('client_id') + 1, last - 1, 1).getValues();
+      var urlCol = sheet.getRange(2, COLUMNS.indexOf('project_url') + 1, last - 1, 1).getValues();
       var incomingUrl = canonicalUrl_(body.project_url);
-      var dup = -1;
-      if (body.client_id && ids.indexOf(String(body.client_id)) !== -1) dup = 0;
-      else if (incomingUrl) {
-        for (var i = 0; i < urls.length; i++) {
-          if (urls[i][0] === incomingUrl) { dup = i + 2; break; }
+      var dupRow = -1;
+      if (body.client_id) {
+        for (var i = 0; i < idCol.length; i++) {
+          if (String(idCol[i][0]) === String(body.client_id)) { dupRow = i + 2; break; }
         }
       }
-      if (dup !== -1) {
-        return json({ ok: true, duplicate: true, row: dup });
+      if (dupRow === -1 && incomingUrl) {
+        for (var j = 0; j < urlCol.length; j++) {
+          if (canonicalUrl_(urlCol[j][0]) === incomingUrl) { dupRow = j + 2; break; }
+        }
+      }
+      if (dupRow !== -1) {
+        return json({ ok: true, duplicate: true, row: dupRow });
       }
     }
 
@@ -120,17 +123,13 @@ function getSheet_() {
 }
 
 function canonicalUrl_(value) {
+  // String parsing only: Apps Script's V8 runtime has no reliable global URL.
   if (!value) return '';
-  try {
-    var u = UrlFetchApp.fetch ? new URL(value) : null;
-    u.hash = '';
-    ['utm_source', 'utm_medium', 'utm_campaign', 'ref', 'fbclid', 'gclid'].forEach(function (k) {
-      u.searchParams['delete'](k);
-    });
-    return (u.hostname.replace(/^www\./, '') + u.pathname).replace(/\/+$/, '').toLowerCase();
-  } catch (err) {
-    return String(value).toLowerCase();
-  }
+  return String(value).trim().toLowerCase()
+    .replace(/^[a-z][a-z0-9+.-]*:\/\//, '')   // scheme
+    .replace(/^www\./, '')                     // www
+    .replace(/[?#].*$/, '')                    // query string + fragment
+    .replace(/\/+$/, '');                      // trailing slash
 }
 
 function notify_(body) {
