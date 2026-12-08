@@ -3,9 +3,10 @@
  * lookup-project.js — turn a Kickstarter/Gamefound/Backerkit URL into a
  * content.json-ready project object, using whatever source is reachable.
  *
- * Why this exists: from this machine's egress IP (Apple corp, AS7018) the
- * campaign pages themselves are Cloudflare-challenged — curl, curl with
- * browser headers, and headless Chromium all get "Just a moment...".
+ * Why this exists: from this machine's egress IP (a corporate network whose
+ * range has a poor reputation) the campaign pages themselves are
+ * Cloudflare-challenged — curl, curl with browser headers, and headless
+ * Chromium all get "Just a moment...".
  * So the script walks a chain of fallbacks and reports what it could and
  * could not prove.
  *

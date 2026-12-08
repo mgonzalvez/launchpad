@@ -4,8 +4,8 @@
 
 From this machine the campaign pages themselves are unreachable. Kickstarter,
 Gamefound, BoardGameGeek and Reddit all sit behind Cloudflare's JS challenge,
-and the egress IP here (Apple corporate, AS7018) has a bad enough reputation
-that Cloudflare answers `403 "Just a moment..."` for:
+and the egress IP here (a corporate network whose range has a poor reputation)
+is bad enough that Cloudflare answers `403 "Just a moment..."` for:
 
 - `curl`, and `curl` with full Chrome headers
 - `Googlebot`, `Wget`, `python-requests` user agents
