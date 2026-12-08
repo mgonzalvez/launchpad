@@ -90,6 +90,9 @@ All content in `data/content.json`: `{ projects[], designers[], publishers[] }`.
 - `node scripts/add-meta-tags.js [--posts] [--force]` — inserts the meta description / Open Graph / theme-color / canonical block into pages that lack it (safety net for hand-written blog posts).
 - `scripts/gas-domock.js` — runs the `doPost` documented in `docs/submission-flow.md` against a fake `SpreadsheetApp` built from the real `Submissions` header row. Catches column-mapping, dedupe and junk-input bugs without touching the live sheet. Run it after editing that doc.
 - `scripts/submit-smoke.js` — headless chromium CDP test for `submit.html`: validation paths, the duplicate guard, `text/plain` content type, and that network failure/timeout never fakes a success confirmation. The Apps Script endpoint is stubbed and network-blocked, so it never writes to the real sheet. Skips gracefully if chromium is absent.
+- `scripts/submission-triage.js` — classifies submissions into new / already-listed / needs-attention and prints a markdown report with a ready-to-run `add-project.js` recipe per new item. **Never writes `content.json`.** Reads via the Apps Script `doGet` (not a published CSV — that sheet has submitter emails). See `docs/submission-triage.md`.
+- `scripts/gas-doget-test.js` — verifies the triage endpoint's token gate and that `submitter_email` never appears in its payload.
+- Workflow `.github/workflows/submission-triage.yml` — daily, `issues: write` only, posts/updates a single "Submission triage" Issue.
 - Pre-commit hook: `cp scripts/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit`
 
 ## Pi Agent Workflow

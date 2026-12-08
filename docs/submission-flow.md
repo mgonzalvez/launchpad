@@ -250,3 +250,62 @@ Worker (you already run Cloudflare for gonzhome.us) removes that:
 
 That needs a one-time `wrangler login` and a Turnstile widget, which is why it
 wasn't done in this pass.
+
+## Triage endpoint (optional)
+
+`docs/submission-triage.md` describes an automated Issue that proposes new
+additions. It reads the sheet through the read-only `doGet` below rather than a
+published CSV, because this sheet contains submitter email addresses. It reuses
+the existing `json()` and `SHEET_NAME` helpers from `doPost`.
+
+```javascript
+// ── Paste below doPost in Code.gs ──────────────────────────────────
+// Read-only triage endpoint. Returns the sheet WITHOUT submitter_email —
+// email addresses never leave Apps Script. Gated by a shared token.
+var TRIAGE_TOKEN = 'REPLACE-WITH-A-LONG-RANDOM-STRING';
+
+// Fields the triage script needs. submitter_email is deliberately absent.
+var TRIAGE_FIELDS = [
+  'submitted_at', 'project_title', 'project_url', 'submission_type',
+  'is_preview', 'start_date', 'end_date', 'designer', 'publisher',
+  'project_summary', 'image_url'
+];
+
+function doGet(e) {
+  var token = (e && e.parameter && e.parameter.key) || '';
+  if (token !== TRIAGE_TOKEN) {
+    return json({ ok: false, error: 'unauthorized' });
+  }
+
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+  if (!sheet) return json({ ok: false, error: 'no such tab: ' + SHEET_NAME });
+
+  var last = sheet.getLastRow();
+  if (last < 2) return json({ ok: true, count: 0, submissions: [] });
+
+  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0]
+    .map(function (h) { return String(h).trim(); });
+  var values = sheet.getRange(2, 1, last - 1, headers.length).getValues();
+  var wanted = TRIAGE_FIELDS.map(function (f) { return headers.indexOf(f); });
+
+  var submissions = [];
+  for (var r = 0; r < values.length; r++) {
+    var row = {};
+    var empty = true;
+    for (var c = 0; c < wanted.length; c++) {
+      var idx = wanted[c];
+      if (idx < 0) continue;
+      var v = values[r][idx];
+      var s = (v instanceof Date) ? v.toISOString() : String(v == null ? '' : v);
+      if (s.trim()) empty = false;
+      row[TRIAGE_FIELDS[c]] = s.trim();
+    }
+    if (!empty) submissions.push(row);
+  }
+
+  return json({ ok: true, count: submissions.length, submissions: submissions });
+}
+```
+
+The token goes in the GitHub repo secret `SUBMISSIONS_TRIAGE_TOKEN` so the
+Action and Apps Script share it without either being public.

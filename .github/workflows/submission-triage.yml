@@ -1,0 +1,69 @@
+name: Submission triage
+
+# Reads the submissions sheet and opens/updates ONE Issue proposing what to add.
+# It never writes data/content.json and never deploys.
+#
+# Permission is deliberately limited to `issues: write` — a compromised or
+# buggy run cannot touch the catalogue, the workflows, or the Pages deploy.
+
+on:
+  schedule:
+    - cron: '30 11 * * *'   # daily, 11:30 UTC
+  workflow_dispatch:
+
+permissions:
+  issues: write              # NOT contents:write
+  contents: read
+
+concurrency:
+  group: submission-triage
+  cancel-in-progress: true
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Classify submissions
+        id: triage
+        env:
+          SUBMISSIONS_URL: ${{ vars.SUBMISSIONS_WEBHOOK_URL }}
+          SUBMISSIONS_TOKEN: ${{ secrets.SUBMISSIONS_TRIAGE_TOKEN }}
+        run: |
+          node scripts/submission-triage.js --out triage.md | head -5
+          echo "---"
+          cat triage.md | sed -n '1,3p'
+
+      - name: Post or update the triage issue
+        if: ${{ steps.triage.outputs.new_count != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh label create submission-triage \
+            --color 1D76DB --description "Automated submission review" \
+            --force >/dev/null 2>&1 || true
+
+          title="Submission triage"
+          existing=$(gh issue list --label submission-triage --state open \
+            --json number --jq '.[0].number' 2>/dev/null || true)
+
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file triage.md
+            echo "Updated issue #$existing"
+          else
+            gh issue create \
+              --title "$title" \
+              --label submission-triage \
+              --body-file triage.md
+            echo "Opened a new triage issue"
+          fi
+
+      - name: No new submissions
+        if: ${{ steps.triage.outputs.new_count == '0' }}
+        run: echo "Nothing new to review — no issue created."
