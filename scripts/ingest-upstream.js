@@ -177,7 +177,6 @@ async function saveImage(imageUrl, slug, dryRun = false) {
       primaryUrl: url,
       designer: creator,
       publisher: creator,
-      promoDetails: "",
     };
 
     added.push({ entry, imageNote: image.note, bytes: image.bytes, creator });

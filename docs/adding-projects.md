@@ -39,7 +39,6 @@ Create a new JSON object with the following fields:
 | `isPreOrder` / `hasPreOrder` | boolean | Either field works — pre-order is available |
 | `preOrderUrl` | string | URL for pre-order page |
 | `launchTime` / `endTime` | string | `"HH:MM"` time override (default: start=00:00, end=23:59) |
-| `promoDetails` | string | Contextual notes for thread posts or blog mentions |
 | `imagePosition` | string | CSS position for smart image fit (e.g. `"center 85%"`) |
 
 ### 2. Handle the Image
@@ -131,8 +130,7 @@ A 24-hour grace period after the end date provides timezone safety.
   "designers": ["Jane Designer", "John Designer"],
   "publisher": "Example Publishing",
   "isLatePledge": true,
-  "latePledgeUrl": "https://www.kickstarter.com/projects/example/example-game",
-  "promoDetails": "New push-your-luck card game launching June 15."
+  "latePledgeUrl": "https://www.kickstarter.com/projects/example/example-game"
 }
 ```
 
@@ -149,8 +147,7 @@ A 24-hour grace period after the end date provides timezone safety.
   "endDate": "",
   "isPreview": true,
   "primaryUrl": "https://gamefound.com/en/projects/example/upcoming-preview",
-  "designer": "Solo Designer",
-  "promoDetails": "Submitted as a preview crowdfunding project."
+  "designer": "Solo Designer"
 }
 ```
 

@@ -14,9 +14,8 @@
  *     --image /uploads/project-name.jpg \
  *     --summary "Short description" \
  *     --primaryUrl https://kickstarter.com/... \
- *     --promoDetails "Optional promo details"
  *
- * All fields except --summary and --promoDetails are required.
+ * All fields except --summary are required.
  */
 
 const fs = require('fs');
@@ -151,8 +150,7 @@ const project = {
   endDate: opts.endDate,
   primaryUrl: opts.primaryUrl,
   designer: opts.designer,
-  publisher: opts.publisher,
-  promoDetails: opts.promoDetails || ''
+  publisher: opts.publisher
 };
 
 // --- Add to array (newest first) ---
