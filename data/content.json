@@ -86,9 +86,9 @@
       "summary": "Print your battle sheets, grab 4 dice and take down giant monsters. A fast, tactical solo boss battler in 20 min.",
       "image": "/uploads/boss-bash-solo-print-and-play-boss-battler.png",
       "platform": "Kickstarter",
-      "launchDate": "2026-12-12",
+      "launchDate": "",
       "endDate": "",
-      "isPreview": false,
+      "isPreview": true,
       "primaryUrl": "https://www.kickstarter.com/projects/338183484/boss-bash-solo-print-and-play-boss-battler",
       "designers": [
         "KhiChou"
@@ -3232,7 +3232,7 @@
       "image": "/uploads/pantori.png",
       "platform": "Kickstarter",
       "launchDate": "2026-12-08",
-      "endDate": "",
+      "endDate": "2026-12-22",
       "isPreview": false,
       "primaryUrl": "https://www.kickstarter.com/projects/radek-ignatow/pantori",
       "designer": "Radek Ignatow",
