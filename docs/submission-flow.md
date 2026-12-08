@@ -44,62 +44,74 @@ or failure — see "Upgrade path" below).
 ## The `doPost` to paste into your Apps Script
 
 Replace your existing `doPost` with this. It parses the raw body (required —
-the content type is `text/plain`), dedupes on URL and `client_id`, appends, and
-notifies. Set `NTFY_TOPIC` below if you want a phone push instead of relying on
+the content type is `text/plain`), maps each field to the sheet's **actual
+header names** (so column order and extra columns don't matter), dedupes on
+canonical project URL, and notifies.
+
+It is covered by `node scripts/gas-domock.js`, which runs this exact code
+against a fake Spreadsheet built from the real `Submissions` header row — run
+that after any edit here. Set `NTFY_TOPIC` below if you want a phone push instead of relying on
 email alone.
 
 ```javascript
-var SHEET_NAME = 'Submissions';        // tab name
+var SHEET_NAME = 'Submissions';
 var NOTIFY_EMAIL = 'your-inbox@example.com';
-var NTFY_TOPIC = '';                   // e.g. 'launchpad-submissions' — optional, leave '' to skip
-var COLUMNS = [
-  'received_at', 'client_id', 'source', 'submitter_email', 'project_title',
-  'project_url', 'submission_type', 'is_preview', 'start_date', 'end_date',
-  'designer', 'publisher', 'late_pledge_available', 'late_pledge_url',
-  'project_summary', 'image_url'
+var NTFY_TOPIC = '';                   // e.g. 'launchpad-submissions' — optional, '' to skip
+
+// Columns are matched by HEADER NAME, never by position. So the sheet's column
+// order doesn't matter, and extra columns (image_uploaded, image_file_name)
+// are simply left blank.
+var DATE_COLUMN = 'submitted_at';
+
+// Only used if the tab is missing entirely and has to be created.
+var FALLBACK_HEADERS = [
+  'submitted_at', 'submitter_email', 'project_title', 'project_url',
+  'submission_type', 'is_preview', 'start_date', 'end_date', 'designer',
+  'publisher', 'late_pledge_available', 'late_pledge_url', 'project_summary',
+  'image_url', 'image_uploaded', 'image_file_name'
 ];
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
-  try { lock.waitLock(20000); } catch (err) { return json({ ok: false, error: 'busy' }); }
+  try {
+    lock.waitLock(20000);
+  } catch (err) {
+    return json({ ok: false, error: 'busy' });
+  }
 
   try {
-    var body = {};
+    var body = parseBody_(e);
 
-    // The client sends text/plain so the request needs no CORS preflight.
-    // Older form-encoded submissions (e.parameter) still work.
-    if (e && e.postData && e.postData.contents) {
-      body = JSON.parse(e.postData.contents);
-    } else if (e && e.parameter) {
-      body = e.parameter;
+    // Reject empty/malformed posts instead of appending a blank row.
+    if (!body || !body.project_title || !body.project_url) {
+      return json({ ok: false, error: 'missing project_title or project_url' });
     }
 
     var sheet = getSheet_();
-    var row = COLUMNS.map(function (c) { return body[c] != null ? String(body[c]) : ''; });
+    var headers = readHeaders_(sheet);
 
-    // Dedupe: same client_id (double-click) or same project URL.
+    // Dedupe on canonical project URL — catches double-clicks, retries and
+    // resubmissions of a campaign that is already listed.
+    var urlIdx = headers.indexOf('project_url');
     var last = sheet.getLastRow();
-    if (last > 1) {
-      var idCol = sheet.getRange(2, COLUMNS.indexOf('client_id') + 1, last - 1, 1).getValues();
-      var urlCol = sheet.getRange(2, COLUMNS.indexOf('project_url') + 1, last - 1, 1).getValues();
-      var incomingUrl = canonicalUrl_(body.project_url);
-      var dupRow = -1;
-      if (body.client_id) {
-        for (var i = 0; i < idCol.length; i++) {
-          if (String(idCol[i][0]) === String(body.client_id)) { dupRow = i + 2; break; }
+    if (urlIdx >= 0 && last > 1) {
+      var incoming = canonicalUrl_(body.project_url);
+      var existing = sheet.getRange(2, urlIdx + 1, last - 1, 1).getValues();
+      for (var i = 0; i < existing.length; i++) {
+        if (canonicalUrl_(existing[i][0]) === incoming) {
+          return json({ ok: true, duplicate: true, row: i + 2 });
         }
-      }
-      if (dupRow === -1 && incomingUrl) {
-        for (var j = 0; j < urlCol.length; j++) {
-          if (canonicalUrl_(urlCol[j][0]) === incomingUrl) { dupRow = j + 2; break; }
-        }
-      }
-      if (dupRow !== -1) {
-        return json({ ok: true, duplicate: true, row: dupRow });
       }
     }
 
-    sheet.appendRow([new Date(),].concat(row));
+    // Build the row in the sheet's own header order, so every value lands in
+    // the right column whatever the layout is.
+    var row = headers.map(function (name) {
+      if (name === DATE_COLUMN) return new Date();
+      return body[name] != null ? String(body[name]) : '';
+    });
+    sheet.appendRow(row);
+
     notify_(body);
     return json({ ok: true, row: sheet.getLastRow() });
 
@@ -110,20 +122,42 @@ function doPost(e) {
   }
 }
 
+function parseBody_(e) {
+  // text/plain JSON (no CORS preflight). Fall back to form-encoded params for
+  // older submissions.
+  if (e && e.postData && e.postData.contents) {
+    try {
+      return JSON.parse(e.postData.contents);
+    } catch (err) {
+      return null;
+    }
+  }
+  if (e && e.parameter && Object.keys(e.parameter).length) return e.parameter;
+  return null;
+}
+
 function getSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
-    sheet.appendRow(COLUMNS);
-  } else if (sheet.getLastRow() === 0) {
-    sheet.appendRow(COLUMNS);
+    sheet.appendRow(FALLBACK_HEADERS);
   }
   return sheet;
 }
 
+function readHeaders_(sheet) {
+  var last = sheet.getLastRow();
+  if (last < 1) {
+    sheet.appendRow(FALLBACK_HEADERS);
+    last = sheet.getLastRow();
+  }
+  return sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0]
+    .map(function (h) { return String(h).trim().toLowerCase(); });
+}
+
 function canonicalUrl_(value) {
-  // String parsing only: Apps Script's V8 runtime has no reliable global URL.
+  // String parsing only — Apps Script's V8 runtime has no reliable global URL.
   if (!value) return '';
   return String(value).trim().toLowerCase()
     .replace(/^[a-z][a-z0-9+.-]*:\/\//, '')   // scheme
@@ -146,17 +180,18 @@ function notify_(body) {
     'Summary: ' + String(body.project_summary || '').slice(0, 400)
   ].join('\n');
 
-  // Email is a best-effort courtesy — the sheet row is the record of truth.
+  // Email is a courtesy — the sheet row is the record of truth, so a failure
+  // here must never fail the submission.
   try {
     MailApp.sendEmail({
       to: NOTIFY_EMAIL,
       subject: 'Launchpad submission: ' + title,
       body: lines
     });
-  } catch (err) { /* log only; never fail the submission over a notification */ }
+  } catch (err) { /* swallowed on purpose */ }
 
-  // Optional instant push. ntfy.sh needs no account: subscribe to the topic
-  // in the app and you get a notification the moment this fires.
+  // Optional instant push. ntfy.sh needs no account: subscribe to the topic in
+  // the app and this fires a notification the moment a submission lands.
   if (NTFY_TOPIC) {
     try {
       UrlFetchApp.fetch('https://ntfy.sh/' + NTFY_TOPIC, {
@@ -165,12 +200,12 @@ function notify_(body) {
         headers: { Title: 'Launchpad: ' + title, Priority: '3' },
         muteHttpExceptions: true
       });
-    } catch (err) { /* same: best effort */ }
+    } catch (err) { /* best effort too */ }
   }
 }
 
 function json(obj) {
-  // Under no-cors the browser can't read this, but it makes the endpoint
+  // The browser can't read this under no-cors, but it makes the endpoint
   // directly testable with curl.
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
