@@ -4,11 +4,11 @@
 
 - **ImageMagick** must be installed (`magick` command available)
 - **Python 3** with **Pillow** must be installed (`python3 -c "from PIL import Image"`)
-- All source images must be in the `uploads/` directory
+- All source images must be in the `uploads/` directory (project art from `content.json`)
 
 ## Image Layout
 
-The 3x3 grid follows this layout:
+The 3x3 grid follows this layout — row order matters, so confirm it against the request before building:
 
 ```
 [Row 1, Col 1]  [Row 1, Col 2]  [Row 1, Col 3]
@@ -16,111 +16,159 @@ The 3x3 grid follows this layout:
 [Row 3, Col 1]  [Row 3, Col 2]  [Row 3, Col 3]
 ```
 
-## Steps
+Final size is always **1200x1200** (9 cells of 400x400, no borders).
 
-### 1. Prepare source images
+## Step 0 — Pick the crop strategy from the source aspect ratio
 
-Ensure all 9 images exist in `uploads/`. Download any missing images from their source URLs before proceeding.
-
-### 2. Resize and fill each cell to 400x400px
-
-Each image must be **zoomed and center-cropped** to fill a uniform 400x400px cell. Use `resize` with the `^` flag (force dimensions) followed by `-extent` to crop to center:
+**Always `identify` the sources first.** This decides everything downstream:
 
 ```bash
-magick input.jpg -resize 400x400^ -gravity center -extent 400x400 output.png
+identify -format "%f %wx%h\n" uploads/ark-helior.png uploads/forgotten_paths.jpg ...
 ```
 
-- `-resize 400x400^` — scales the image so that **both** dimensions are at least 400px (the smaller dimension fills 400px, the larger one exceeds it)
-- `-gravity center -extent 400x400` — crops the center 400x400px region
+| Source shape | Example | Strategy |
+|---|---|---|
+| **Wide banner** (16:9, ~1024x576 or 1600x900) | Almost every Kickstarter/Gamefound page header | **Blurred-fill** (Step 2B) |
+| **Roughly square** (within ~15% of 1:1) | Box art, card spreads | **Center crop** (Step 2A) |
 
-**Do NOT use** `-resize 400x400` alone — this fits the image within 400x400 while preserving aspect ratio, resulting in different-sized cells with letterboxing.
+**Do not default to a center crop.** Launchpad's sources are overwhelmingly 16:9 campaign banners with the game title set into the artwork, and a square center crop throws away ~44% of the width. On 2026-12-08 that turned "The Caroling Challenge" into "roling Challenge", "The Tracker: Wasteland Tales" into "CKER! AND TALES", and "Biozero: Tokyo" into "TOKYO IS FALLI". Blurred-fill keeps the whole image legible.
 
-### 3. Add game title lower-third labels
+## Step 1 — Prepare source images
 
-Each cell must have a semi-transparent black bar at the bottom with the game title in white text. Use Python/Pillow (ImageMagick `-annotate` requires Ghostscript which is not installed):
+Ensure all 9 images exist in `uploads/`. Pull any missing ones from their source URLs (or run `node scripts/localize-images.js` if `content.json` still points at a signed hotlink). Flatten alpha onto white so transparent PNGs don't composite to black:
+
+```bash
+magick uploads/foo.png -background white -alpha remove /tmp/collage/foo.png
+```
+
+## Step 2A — Center crop (square sources only)
+
+Force-fill to 400x400 with a center crop:
+
+```bash
+magick input.jpg -background white -alpha remove \
+  -resize 400x400^ -gravity center -extent 400x400 output.png
+```
+
+- `-resize 400x400^` scales so **both** dimensions are at least 400px
+- `-gravity center -extent 400x400` crops the center region
+
+**Do NOT use** `-resize 400x400` alone — that fits the image inside 400x400 and letterboxes it, producing uneven cells.
+
+## Step 2B — Blurred-fill (wide banners; the usual case)
+
+Cover-crop and blur the same image into a full-bleed backdrop, then fit the **entire** image to 400px wide on top of it. Nothing is lost, and the fill makes the leftover space look deliberate instead of empty.
+
+Do the whole collage in one Python pass — it is shorter than the ImageMagick equivalent:
 
 ```python
-from PIL import Image, ImageDraw, ImageFont
-import os
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-font = ImageFont.truetype("/System/Library/Fonts/Helvetica.ttc", 30)
+src = [("ark-helior.png", "Ark Helior"), ("forgotten_paths.jpg", "Forgotten Paths"), ...]  # row-major
+FONT = "/System/Library/Fonts/Helvetica.ttc"
+CELL, BAR, MAXW = 400, 80, 384
 
-for title, fname in projects:
-    img = Image.open(fname).convert("RGBA")
-    draw = ImageDraw.Draw(img)
-    # Semi-transparent black bar at bottom (80px tall)
-    draw.rectangle([(0, 320), (400, 400)], fill=(0, 0, 0, 184))
-    # Center text in the bar
-    bbox = draw.textbbox((0, 0), title, font=font)
-    tw = bbox[2] - bbox[0]
-    th = bbox[3] - bbox[1]
-    x = (400 - tw) // 2
-    y = 320 + (80 - th) // 2
-    draw.text((x, y), title, fill=(255, 255, 255, 255), font=font)
-    img.convert("RGB").save(out, "PNG")
+for i, (f, title) in enumerate(src, 1):
+    im = Image.open(f"uploads/{f}").convert("RGB")
+
+    # backdrop: cover-crop to the cell, blur hard, darken
+    w, h = im.size
+    s = max(CELL / w, CELL / h)
+    bg = im.resize((round(w * s), round(h * s)), Image.LANCZOS)
+    left, top = (bg.width - CELL) // 2, (bg.height - CELL) // 2
+    bg = bg.crop((left, top, left + CELL, top + CELL)).filter(ImageFilter.GaussianBlur(18))
+    bg = Image.eval(bg, lambda v: int(v * 0.45))
+
+    # foreground: whole image fitted to cell width, centred in the area above the label bar
+    fg = im.resize((CELL, round(h * CELL / w)), Image.LANCZOS)
+    area = CELL - BAR
+    bg.paste(fg, (0, max(0, (area - fg.height) // 2)))
+
+    # Step 3 — label (see below), then save
+    ...
+    bg.save(f"/tmp/collage/cell{i}.png", "PNG")
 ```
 
-**Title shortening rules:**
-- Strip taglines, subtitles, and secondary descriptors in brackets/colons (e.g., `[A Solo 4x Card Game]`, `: The Card Game`, `: Uncover the truth`)
-- Keep the core game name only (e.g., "Overclock", "Cloaked Cryptids", "Six Eyes")
-- If a title is still too long, abbreviate further
-- The text must fit within the 400px cell width without truncation
+A 16:9 source yields a 400x225 foreground centred in the 320px area above the bar (y≈47–272), so it never collides with the label.
 
-### 4. Assemble 3 horizontal rows
+## Step 3 — Add game title lower-third labels
 
-```bash
-magick cell1.png cell2.png cell3.png +append row1.png
+Semi-transparent black bar across the bottom 80px, white centred text. Use Python/Pillow — ImageMagick `-annotate` needs Ghostscript, which is not installed on this machine.
+
+```python
+draw = ImageDraw.Draw(bg)
+draw.rectangle([(0, area), (CELL, CELL)], fill=(0, 0, 0, 200))
+
+# auto-shrink: start at 30pt and step down until the title fits MAXW
+size = 30
+while size > 16:
+    font = ImageFont.truetype(FONT, size)
+    b = ImageDraw.Draw(bg).textbbox((0, 0), title, font=font)
+    if b[2] - b[0] <= MAXW:
+        break
+    size -= 1
+
+tw, th = b[2] - b[0], b[3] - b[1]
+draw.text(((CELL - tw) // 2 - b[0], area + (BAR - th) // 2 - b[1]),
+          title, fill=(255, 255, 255), font=font)
 ```
 
-### 5. Stack rows vertically into the final grid
+Subtracting `b[0]`/`b[1]` from the centred position matters — Helvetica's bbox origin is not the glyph's top-left, so omitting it pushes long titles up and left.
+
+**Title shortening rules** (still apply — shorter titles stay at 30pt instead of shrinking):
+- Strip taglines, subtitles and bracketed descriptors (`[A Solo 4x Card Game]`, `: The Card Game`, `: Uncover the truth`)
+- Keep the core name: "The Tracker: Wasteland Tales" → "The Tracker", "Boss Bash: Solo Print & Play Boss Battler" → "Boss Bash"
+- The auto-shrink loop is the safety net, not the plan; check the printed `pt=` value and shorten anything that dropped below 30
+
+## Step 4 — Assemble rows, then the grid
 
 ```bash
-magick row1.png row2.png row3.png -append \
-  uploads/pnp-collage-3x3-live-sep-2.png
-```
+magick /tmp/collage/cell1.png /tmp/collage/cell2.png /tmp/collage/cell3.png +append /tmp/collage/row1.png
+magick /tmp/collage/cell4.png /tmp/collage/cell5.png /tmp/collage/cell6.png +append /tmp/collage/row2.png
+magick /tmp/collage/cell7.png /tmp/collage/cell8.png /tmp/collage/cell9.png +append /tmp/collage/row3.png
 
-### 6. Verify
-
-```bash
-identify uploads/pnp-collage-3x3-live-sep-2.png
-# Expected: 1200x1200 (3x400, no borders)
-```
-
-## Full Example
-
-```bash
-# Step 2: Resize all 9 images to 400x400
-for img in uploads/img1.jpg uploads/img2.jpg uploads/img3.jpg \
-           uploads/img4.jpg uploads/img5.jpg uploads/img6.jpg \
-           uploads/img7.jpg uploads/img8.jpg uploads/img9.jpg; do
-   base=$(basename "$img" | sed 's/\.[^.]*$//')
-   magick "$img" -resize 400x400^ -gravity center -extent 400x400 "/tmp/collage/${base}.png"
-done
-
-# Step 3: Add labels via Python (see label script above)
-# Produces labeled_final_*.png files
-
-# Step 4: Build 3 horizontal rows
-magick /tmp/collage/labeled_img1.png /tmp/collage/labeled_img2.png /tmp/collage/labeled_img3.png +append /tmp/collage/row1.png
-magick /tmp/collage/labeled_img4.png /tmp/collage/labeled_img5.png /tmp/collage/labeled_img6.png +append /tmp/collage/row2.png
-magick /tmp/collage/labeled_img7.png /tmp/collage/labeled_img8.png /tmp/collage/labeled_img9.png +append /tmp/collage/row3.png
-
-# Step 5: Assemble grid
 magick /tmp/collage/row1.png /tmp/collage/row2.png /tmp/collage/row3.png -append \
-  uploads/pnp-collage-3x3-live-sep-2.png
+  uploads/pnp-collage-3x3-<month>-<day>.png
 ```
+
+## Step 5 — Encode the web deliverable
+
+Ship a JPEG; a 1200x1200 PNG runs ~1.5 MB where the JPEG lands near 350 KB with no visible difference at this size.
+
+```bash
+magick uploads/pnp-collage-3x3-dec-8.png -quality 88 uploads/pnp-collage-3x3-dec-8.jpg
+```
+
+Reference the `.jpg` from blog posts and social with a `?v=YYYYMMDDa` cache-buster.
+
+## Step 6 — Verify, then actually look at it
+
+```bash
+identify uploads/pnp-collage-3x3-dec-8.jpg
+# Expected: 1200x1200
+```
+
+Then render a small preview and **open it**:
+
+```bash
+magick uploads/pnp-collage-3x3-dec-8.jpg -resize 720x720 -quality 88 /tmp/preview.jpg
+```
+
+Check each cell for a chopped title, a blurred backdrop bleeding over the foreground, or a label colliding with art. Dimensions being correct does not mean the collage is correct — this is the step that catches a bad crop.
 
 ## Common Mistakes to Avoid
 
 | Mistake | Result | Fix |
 |---------|--------|-----|
-| `-resize 400x400` without `^` | Different-sized cells with padding | Use `-resize 400x400^ -gravity center -extent 400x400` |
-| `+append` for all 9 images at once | Single horizontal row of 9 | Group into 3 rows of 3, then `-append` the rows |
-| `-annotate` for text labels | Ghostscript errors, broken output | Use Python/Pillow instead (see Step 3) |
-| Using `.jpg` intermediate format | Quality loss on each step | Use `.png` for intermediate files |
-| Truncated labels | Title cut off at edges | Shorten title by removing taglines/subtitles |
-| Using `.miff` intermediates | Not needed with PNG pipeline | Use `.png` throughout |
+| Center-cropping a 16:9 banner | Title sliced in half ("roling Challenge") | Use blurred-fill (Step 2B) for wide sources |
+| `-resize 400x400` without `^` | Different-sized cells with padding | `^` plus `-gravity center -extent`, or blurred-fill |
+| `+append` for all 9 at once | One row of 9 | Three rows of 3, then `-append` the rows |
+| `-annotate` for text | Ghostscript errors | Python/Pillow |
+| `.jpg` intermediates | Quality loss each step | `.png` intermediates, single JPEG encode at the end |
+| Fixed 30pt label, long title | Text runs off the cell | Auto-shrink loop (Step 3) + shorten the title |
+| Shipping without viewing the preview | Bad crops go unnoticed | Step 6 |
+| Forgetting `git add uploads/` | Collage 404s on the live site | Stage the image in the same commit as anything referencing it |
 
 ## Filename Convention
 
-Collage files follow the pattern: `pnp-collage-3x3-live-<month>-<day>.png` (e.g., `pnp-collage-3x3-live-sep-2.png`). Use the current month abbreviation and day number.
+`pnp-collage-3x3-<month>-<day>.png` / `.jpg`, e.g. `pnp-collage-3x3-dec-8.png`. Older files use `pnp-collage-3x3-live-<month>-<day>` when the grid is specifically live campaigns — keep that variant when it applies.
