@@ -254,7 +254,7 @@ check('HTML index.html: intro band carries a domain diagram',
   /role="img"/.test(indexHtml.match(/class="hero-diagram"[^>]*/)[0]) &&
   /aria-label="/.test(indexHtml.match(/class="hero-diagram"[^>]*/)[0]));
 check('HTML index.html: diagram shapes carry fill/stroke fallbacks',
-  (indexHtml.match(/class="dm-(sheet|slot|live)"[^>]*fill="#/g) || []).length >= 3);
+  (indexHtml.match(/class="dm-(pad|slot|rocket)"[^>]*fill="#/g) || []).length >= 3);
 check('CSS: profile-hero accent bar uses --accent, not violet alias',
   /\.profile-hero\s*{[^}]*border-left:\s*8px solid var\(--accent\)/.test(css));
 check('HTML index.html: carousel has aria-roledescription + label',

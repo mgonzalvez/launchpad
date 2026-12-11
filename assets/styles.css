@@ -542,11 +542,11 @@ main {
   height: auto;
 }
 
-html[data-theme="dark"] .hero-diagram .dm-sheet { fill: #1c202a; stroke: rgba(255, 255, 255, 0.17); }
+html[data-theme="dark"] .hero-diagram .dm-pad { fill: #1c202a; stroke: rgba(255, 255, 255, 0.17); }
 html[data-theme="dark"] .hero-diagram .dm-slot { fill: #14171f; stroke: rgba(255, 255, 255, 0.09); }
-html[data-theme="dark"] .hero-diagram .dm-live { fill: #3f66c4; stroke: #4b74d6; }
+html[data-theme="dark"] .hero-diagram .dm-rocket { fill: #3f66c4; stroke: #4b74d6; }
+html[data-theme="dark"] .hero-diagram .dm-trail { stroke: #8fb0ef; }
 html[data-theme="dark"] .hero-diagram .dm-crop { stroke: #8e98a8; }
-html[data-theme="dark"] .hero-diagram .dm-cut { stroke: #8fb0ef; }
 
 .grid {
   display: grid;

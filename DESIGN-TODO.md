@@ -34,6 +34,9 @@
   diagram side-by-side, stacking on narrow viewports. Home gets an inline SVG domain
   diagram (print sheet of campaign slots, crop marks, dashed cut lines, one live slot)
   with light-theme presentation-attribute fallbacks + dark-mode retune overrides.
+  Revised same day after review: redrawn around the **launch** metaphor — the sheet is
+  now a launchpad with two waiting campaign slots, and a card-with-rocket-nose lifts off
+  along the dashed trajectory (cut line doubles as flight path). Stamp `?v=20261211f`.
   `.profile-hero` accent bar switched off the violet alias. Five new ui-check locks
   (363/363). Version stamp `?v=20261211d`.
 - [x] **5. Interaction + motion (2026-12-11)** — hover-lift removed everywhere: cards/tiles

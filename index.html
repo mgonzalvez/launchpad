@@ -33,12 +33,12 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="assets/styles.css?v=20261211e" />
+    <link rel="stylesheet" href="assets/styles.css?v=20261211f" />
   </head>
   <body>
     <div id="app"></div>
-    <script src="assets/app.js?v=20261211e"></script>
-    <script src="assets/search.js?v=20261211e"></script>
+    <script src="assets/app.js?v=20261211f"></script>
+    <script src="assets/search.js?v=20261211f"></script>
     <script>
       (async () => {
         const el = document.getElementById('app');
@@ -122,28 +122,30 @@
                   <p>Hand-picked print-and-play crowdfunding, promos and late pledges, updated weekly by <a href="https://www.facebook.com/groups/pnphideaway" target="_blank" rel="noreferrer noopener">Martin's Print and Play Hideaway</a>.</p>
                   <a class="cta" href="submit.html" target="_blank" rel="noreferrer noopener">Submit your project for review</a>
                 </div>
-                <svg class="hero-diagram" viewBox="0 0 320 150" role="img" aria-label="A print sheet of campaign slots with crop marks and dashed cut lines; one slot is highlighted as live." width="320" height="150">
+                <svg class="hero-diagram" viewBox="0 0 320 150" role="img" aria-label="A campaign card with a rocket nose lifting off a print-sheet launchpad along a dashed trajectory; two more cards wait on the sheet." width="320" height="150">
                   <g class="dm-crop" stroke="#737d8e" stroke-width="1" fill="none">
                     <path d="M8 22 V8 H22" />
                     <path d="M298 8 H312 V22" />
                     <path d="M312 128 V142 H298" />
                     <path d="M22 142 H8 V128" />
                   </g>
-                  <rect class="dm-sheet" x="24" y="20" width="272" height="110" rx="6" fill="#ffffff" stroke="rgba(23, 37, 61, 0.19)" />
-                  <g class="dm-cut" stroke="#2456b8" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.5" fill="none">
-                    <line x1="114" y1="27" x2="114" y2="123" />
-                    <line x1="204" y1="27" x2="204" y2="123" />
-                    <line x1="31" y1="75" x2="289" y2="75" />
-                  </g>
+                  <!-- The launchpad: a printer's sheet with two campaign slots waiting -->
+                  <rect class="dm-pad" x="22" y="96" width="150" height="40" rx="6" fill="#ffffff" stroke="rgba(23, 37, 61, 0.19)" />
                   <g class="dm-slot" fill="#e8eef8" stroke="rgba(23, 37, 61, 0.11)">
-                    <rect x="34" y="30" width="70" height="36" rx="4" />
-                    <rect x="214" y="30" width="70" height="36" rx="4" />
-                    <rect x="34" y="84" width="70" height="36" rx="4" />
-                    <rect x="124" y="84" width="70" height="36" rx="4" />
-                    <rect x="214" y="84" width="70" height="36" rx="4" />
+                    <rect x="48" y="106" width="44" height="20" rx="3" />
+                    <rect x="102" y="106" width="44" height="20" rx="3" />
                   </g>
-                  <rect class="dm-live" x="124" y="30" width="70" height="36" rx="4" fill="#2456b8" stroke="#1c4494" />
-                  <circle cx="186" cy="38" r="4" fill="#c32020" />
+                  <!-- Trajectory: a dashed cut line that doubles as a flight path -->
+                  <path class="dm-trail" d="M 70 94 C 100 56, 158 38, 232 30" fill="none" stroke="#2456b8" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.6" />
+                  <!-- The launch: a card becoming a rocket -->
+                  <g transform="translate(252 26) rotate(40)">
+                    <path class="dm-flame" d="M -5 18 L 0 31 L 5 18 Z" fill="#c23b43" />
+                    <path class="dm-fin" d="M -11 8 L -19 21 L -11 17 Z" fill="#1c4494" />
+                    <path class="dm-fin" d="M 11 8 L 19 21 L 11 17 Z" fill="#1c4494" />
+                    <rect class="dm-rocket" x="-11" y="-16" width="22" height="34" rx="3" fill="#2456b8" stroke="#1c4494" />
+                    <path class="dm-nose" d="M -11 -16 L 0 -30 L 11 -16 Z" fill="#8fb0ef" />
+                    <circle cx="0" cy="-4" r="4" fill="#f4f7fb" />
+                  </g>
                 </svg>
               </section>
 
