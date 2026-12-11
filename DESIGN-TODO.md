@@ -1,7 +1,7 @@
 # TODO — Adopt the Gonzhome PnP Design Standard
 
 - **Repo:** `launchpad`
-- **Status:** 🟨 In progress — step 1 of 7 done (2026-12-11)
+- **Status:** 🟨 In progress — steps 1–2 of 7 done (2026-12-11)
 - **Standard ratified:** 2026-12-10
 - **Reference implementation:** [`card_extractor`](https://github.com/mgonzalvez/card_extractor) (commits `3357beb`, `d90b6a1`)
 - **Site-specific guidance:** Crowdfunding tracker — tokens + typography; card/list density stays.
@@ -18,7 +18,12 @@
   new palette (contrast-check now follows `var()` alias chains). Stylesheet links
   version-stamped `?v=20261211` (pulled forward from step 7 per §10).
   Verified: ui-check 352/352, contrast all AA, ui-smoke all pass.
-- [ ] 2. Surfaces: remove panel blur, flatten buttons, tighten radii
+- [x] **2. Surfaces (2026-12-11)** — content panels (`.card`, `.tile`, `.blog-post-card`,
+  `.issue-item`, `.form-panel`, `.empty-state`) now opaque `--surface-solid`; interactive
+  controls moved to `--control-bg`; only the sticky header keeps blur (carousel-control
+  blur removed; tools dropdown kept translucent per §3). Radii normalized to the 12/9/8/7
+  scale (strays 10/11/14/16px → tokens; search-history chip → pill); colored glow halo on
+  `.badge.just-launched` removed. Version stamp bumped to `?v=20261211b`.
 - [ ] 3. Typography pass
 - [ ] 4. Intro band (replace hero)
 - [ ] 5. Hover-lift removal + focus/forced-colors
