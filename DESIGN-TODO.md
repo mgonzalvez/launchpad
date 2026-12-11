@@ -1,7 +1,7 @@
 # TODO — Adopt the Gonzhome PnP Design Standard
 
 - **Repo:** `launchpad`
-- **Status:** 🟨 In progress — steps 1–2 of 7 done (2026-12-11)
+- **Status:** 🟨 In progress — steps 1–3 of 7 done (2026-12-11)
 - **Standard ratified:** 2026-12-10
 - **Reference implementation:** [`card_extractor`](https://github.com/mgonzalvez/card_extractor) (commits `3357beb`, `d90b6a1`)
 - **Site-specific guidance:** Crowdfunding tracker — tokens + typography; card/list density stays.
@@ -24,7 +24,12 @@
   blur removed; tools dropdown kept translucent per §3). Radii normalized to the 12/9/8/7
   scale (strays 10/11/14/16px → tokens; search-history chip → pill); colored glow halo on
   `.badge.just-launched` removed. Version stamp bumped to `?v=20261211b`.
-- [ ] 3. Typography pass
+- [x] **3. Typography (2026-12-11)** — body font switched to `--font` token; `text-wrap:
+  balance` on headings; mono + `tabular-nums` on status badges, countdown chips, and the
+  watchlist count; five `line-height: 1` bumps to 1.1; search placeholder `...` → `…`.
+  Weights were already 400/600/700-only. ui-check gained six §4 lockdown checks (358/358).
+  All asset links (CSS + JS) version-stamped `?v=20261211c`.
+- [ ] 4. Intro band (replace hero)
 - [ ] 4. Intro band (replace hero)
 - [ ] 5. Hover-lift removal + focus/forced-colors
 - [ ] 6. Accessibility baseline + anti-pattern checklist

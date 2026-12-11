@@ -132,7 +132,15 @@ for (const [value, label] of legacyValues) {
 }
 
 check('CSS: no render-blocking Google Fonts @import', !/@import\s+url\(['"]https:\/\/fonts\.googleapis\.com/.test(css));
-check('CSS: system font stack on body', /body\s*{[^}]*font-family:\s*system-ui/.test(css));
+check('CSS: system font stack on body (--font token)', /body\s*{[^}]*font-family:\s*(var\(--font\)|system-ui)/.test(css));
+
+// ── Design standard §4: typography pass ─────────────────────────────
+check('CSS: --font + --mono tokens defined', /--font:\s*-apple-system/.test(css) && /--mono:\s*ui-monospace/.test(css));
+check('CSS: headings use text-wrap: balance', /h1,\s*h2,\s*h3,\s*h4[^{]*{[^}]*text-wrap:\s*balance/.test(css));
+check('CSS: status badges use mono + tabular numerals', /\.badge\s*{[^}]*font-family:\s*var\(--mono\)[^}]*font-variant-numeric:\s*tabular-nums/.test(css));
+check('CSS: countdown chips use mono + tabular numerals', /\.countdown-chip\s*{[^}]*font-family:\s*var\(--mono\)[^}]*font-variant-numeric:\s*tabular-nums/.test(css));
+check('CSS: no banned sub-1.1 line-heights', !/line-height:\s*(0?\.\d+|1|1\.0)\s*;/.test(css.replace(/line-height:\s*1\.1/g, '')));
+check('JS: search placeholder uses … not ...', reads('assets/search.js').includes('publishers…') && !/publishers\.\.\"/.test(reads('assets/search.js')));
 
 const openBraces = (css.match(/{/g) || []).length;
 const closeBraces = (css.match(/}/g) || []).length;
