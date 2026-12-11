@@ -283,6 +283,11 @@ a:hover { color: var(--accent-hover); }
   }
 }
 
+/* Skip link target: clear the sticky header when jumped to. */
+#main {
+  scroll-margin-top: 96px;
+}
+
 /* Skip link: hidden until a keyboard user focuses it. */
 .skip-link {
   position: absolute;
@@ -1847,7 +1852,6 @@ small { color: var(--muted); }
   font-size: 1.1rem;
   font-family: inherit;
   color: var(--ink);
-  outline: none;
   padding: 4px 0;
 }
 

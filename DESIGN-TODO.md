@@ -1,7 +1,7 @@
 # TODO — Adopt the Gonzhome PnP Design Standard
 
 - **Repo:** `launchpad`
-- **Status:** 🟨 In progress — steps 1–5 of 7 done (2026-12-11)
+- **Status:** 🟨 In progress — steps 1–6 of 7 done (2026-12-11)
 - **Standard ratified:** 2026-12-10
 - **Reference implementation:** [`card_extractor`](https://github.com/mgonzalvez/card_extractor) (commits `3357beb`, `d90b6a1`)
 - **Site-specific guidance:** Crowdfunding tracker — tokens + typography; card/list density stays.
@@ -45,7 +45,15 @@
   `prefers-reduced-motion` disable (animations + transitions), and `touch-action:
   manipulation` on controls. Dead `--shadow-hover` alias deleted. ui-smoke hover check
   rewritten (feedback without lift); six new ui-check locks (368/368). Stamp `?v=20261211e`.
-- [ ] 6. Accessibility baseline + anti-pattern checklist
+- [x] **6. Accessibility + anti-patterns (2026-12-11)** — audit found two gaps, both fixed:
+  `outline: none` on `.search-input` was suppressing the global focus ring (removed —
+  §11), and `#main` lacked `scroll-margin-top` so the skip link landed under the sticky
+  header (added, 96px). Verified compliant: wrapping `<label>` on every submit control,
+  `aria-live` readouts (search status, carousel), `type="button"` everywhere, icon buttons
+  labelled, decorative SVGs `aria-hidden`, footer outside `<main>`, no `user-scalable=no`,
+  no tripled-adjective eyebrows, no `transition: all` / width-height animations, no stray
+  `...` copy. `beforeunload` guard N/A (no unrecoverable in-session work — watchlist is
+  localStorage-persisted). Six new ui-check locks (374/374). Stamp `?v=20261211g`.
 - [ ] 7. Final version bump + full test matrix
 
 ## Adoption checklist

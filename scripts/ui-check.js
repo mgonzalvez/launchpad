@@ -257,6 +257,24 @@ check('HTML index.html: diagram shapes carry fill/stroke fallbacks',
   (indexHtml.match(/class="dm-(pad|slot|rocket)"[^>]*fill="#/g) || []).length >= 3);
 check('CSS: profile-hero accent bar uses --accent, not violet alias',
   /\.profile-hero\s*{[^}]*border-left:\s*8px solid var\(--accent\)/.test(css));
+
+// ── Design standard §9 + §11: accessibility baseline & anti-patterns ──
+check('CSS: no outline:none anywhere (global focus ring must survive)',
+  !/outline:\s*none/.test(css));
+check('CSS: skip-link target clears the sticky header (scroll-margin-top)',
+  /#main\s*{[^}]*scroll-margin-top/.test(css));
+check('CSS: no width/height transitions (animate transform/opacity only)',
+  !/transition:[^;}]*\b(width|height)\b/.test(css));
+check('HTML submit.html: every control sits in a wrapping label', (() => {
+  const s = reads('submit.html');
+  const controls = (s.match(/<(input|select|textarea)\b/g) || []).length;
+  const labels = (s.match(/<label\b/g) || []).length;
+  return labels >= controls && controls > 0;
+})());
+check('JS: async readouts are polite live regions',
+  reads('assets/search.js').includes('aria-live="polite"'));
+check('HTML: no user-scalable=no viewport',
+  !/user-scalable\s*=\s*no|maximum-scale\s*=\s*1/.test(pages.map(reads).join('\n')));
 check('HTML index.html: carousel has aria-roledescription + label',
   /aria-roledescription="carousel"/.test(indexHtml) && /aria-label="Featured live projects"/.test(indexHtml));
 check('HTML index.html: polite carousel live region',
