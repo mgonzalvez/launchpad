@@ -113,6 +113,17 @@ When creating blog posts:
 5. Write companion `blog/facebook-post-*.txt` draft.
 6. Follow `VOICE.md` for tone guidelines.
 
+## Design Standard (adopted 2026-12-11)
+
+Launchpad fully adopted the Gonzhome PnP Design Standard (ratified 2026-12-10, canonical copy at the portfolio root `DESIGN-STANDARD.md`; reference implementation `card_extractor`). All seven checklist steps completed in one day: canonical token block, opaque panels/de-glass, typography pass (mono readouts, `…`, balanced headings), compact intro band with launch-metaphor SVG diagram, hover-lift removal + focus/forced-colors hardening, accessibility baseline, and the full test matrix (390px light/dark + stale-CSS simulation).
+
+Rules that now bind future changes:
+- Token names are the standard's (`--surface*`, `--panel-border`, `--text-secondary`, `--accent-solid`…). The legacy alias block in `assets/styles.css` (`--panel`, `--line`, `--ink-secondary`, `--accent-strong`…) is migration scaffolding — prefer new names in new code and delete aliases as old usages get cleaned up.
+- No gradients on panels/controls, no violet accents, no blur outside the sticky header + tools dropdown, no hover-lift, no glow halos, radii stay on the 12/9/8/7 scale.
+- `scripts/ui-check.js` (374 checks) and `scripts/contrast-check.js` lock all of this in; `ui-smoke.js` covers runtime behavior. Run all three before committing design changes.
+- Version-stamp `styles.css`/`app.js`/`search.js` links (`?v=YYYYMMDDx`) whenever CSS or markup structure changes — GitHub Pages caches HTML for 10 minutes.
+- Inline SVG must carry light-theme `fill`/`stroke` presentation attributes (stale-CSS safety); dark mode retunes via CSS classes only.
+
 ## Other Useful Docs
 - `docs/adding-projects.md` — step-by-step guide for adding projects
 - `docs/project-lookup.md` — getting campaign details from a URL when the sites are bot-blocked, plus the `upstream/` bulk-ingest workflow
