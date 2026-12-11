@@ -74,10 +74,16 @@ check('CSS: color-scheme declared for light', /color-scheme:\s*light/.test(css))
 check('CSS: color-scheme declared for dark', /color-scheme:\s*dark/.test(css));
 
 const coreTokens = [
-  '--bg', '--panel', '--panel-solid', '--control-bg', '--ink', '--muted', '--line',
-  '--accent', '--accent-hover', '--accent-soft', '--header-bg', '--shadow-card',
-  '--img-placeholder', '--body-bg', '--hero-bg', '--chevron',
+  '--bg', '--bg-deep', '--surface', '--surface-solid', '--surface-strong', '--surface-muted',
+  '--control-bg', '--ink', '--text-secondary', '--muted', '--panel-border', '--border-strong',
+  '--accent', '--accent-solid', '--accent-solid-hover', '--accent-soft', '--header-bg',
+  '--shadow-card', '--shadow-control', '--focus',
 ];
+const sharedTokens = ['--radius-xl', '--radius-lg', '--radius-md', '--radius-sm', '--font', '--mono'];
+for (const token of sharedTokens) {
+  const re = new RegExp(`${token}\\s*:`);
+  check(`CSS: shared token ${token} defined in light block`, lightBlock ? re.test(lightBlock) : false);
+}
 const statusTokens = [
   '--upcoming-bg', '--promo-bg', '--preview-bg', '--late-bg', '--preorder-bg',
   '--archived-bg', '--launched-bg', '--soon-bg', '--livechip-bg', '--upchip-bg',
@@ -97,7 +103,7 @@ check('CSS: dark --bg differs from light --bg', darkBg && lightBg && darkBg.trim
 
 // ── 2. styles.css: family values in, old cardstock values out ───
 
-const familyValues = ['#f4f7fb', '#1769ff', '#090b10', '#6592ff', '0 20px 55px rgba(37, 50, 75, 0.09)'];
+const familyValues = ['#f4f7fb', '#2456b8', '#090b10', '#8fb0ef', '0 10px 28px rgba(15, 23, 42'];
 for (const value of familyValues) {
   check(`CSS: family value present (${value})`, css.includes(value));
 }
@@ -113,6 +119,10 @@ const legacyValues = [
   ['#8f3209', 'old hover orange'],
   ['#f0e7ce', 'old hover cream'],
   ['193, 68, 14', 'orange rgba hover'],
+  ['#7357ff', 'pre-standard violet accent-2'],
+  ['#9886ff', 'pre-standard dark violet accent-2'],
+  ['#1769ff', 'pre-standard accent blue'],
+  ['#6592ff', 'pre-standard dark accent blue'],
   ['Baloo 2', 'Baloo font'],
   ['Source Sans 3', 'Source Sans font'],
   ['Trebuchet MS', 'Trebuchet fallback'],

@@ -64,16 +64,23 @@ function parseColor(value) {
   return null;
 }
 
-// Composite a (possibly translucent) surface over its parent, recursively.
+// Resolve a token to an opaque color, following var() alias chains and
+// compositing translucent surfaces over their parent, recursively.
 function resolve(tokens, name, seen = new Set()) {
+  if (!name || seen.has(name)) return null;
   const raw = tokens[name];
   if (!raw) return null;
+  const alias = raw.match(/^var\(\s*(--[a-z0-9-]+)\s*\)$/i);
+  if (alias) {
+    seen.add(name);
+    return resolve(tokens, alias[1].slice(2), seen);
+  }
   const color = parseColor(raw); // gradients: first colour stop wins
   if (!color) return null;
-  if (color.a >= 1 || name === 'bg' || seen.has(name)) return color;
+  if (color.a >= 1 || name === 'bg' || name === 'bg-deep') return color;
   seen.add(name);
-  const parentName = name.startsWith('panel') || name.startsWith('control') || name.startsWith('header') ? 'bg' : 'panel';
-  const parent = resolve(tokens, parentName, seen);
+  const surfaceLike = /^(panel|surface|control|header|stage)/.test(name);
+  const parent = resolve(tokens, surfaceLike ? 'bg' : 'panel', seen);
   if (!parent) return color;
   return blend(color, parent);
 }

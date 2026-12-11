@@ -1,10 +1,29 @@
 # TODO — Adopt the Gonzhome PnP Design Standard
 
 - **Repo:** `launchpad`
-- **Status:** ⬜ Not adopted
+- **Status:** 🟨 In progress — step 1 of 7 done (2026-12-11)
 - **Standard ratified:** 2026-12-10
 - **Reference implementation:** [`card_extractor`](https://github.com/mgonzalvez/card_extractor) (commits `3357beb`, `d90b6a1`)
 - **Site-specific guidance:** Crowdfunding tracker — tokens + typography; card/list density stays.
+
+## Progress log
+
+- [x] **1. Token swap (2026-12-11)** — canonical token block copied verbatim into
+  `assets/styles.css`; legacy gradient tokens (`--body-bg` radial blobs, `--hero-bg`,
+  `--img-placeholder`) flattened; violet `--accent-2`/`--accent-3` removed (aliased to
+  `--accent`/`--ok` pending usage cleanup); status/badge semantic colors kept as
+  launchpad site tokens. Temporary `var()` alias layer maps legacy names
+  (`--panel`, `--line`, `--ink-secondary`, `--accent-strong`, …) onto standard tokens —
+  delete as steps 2–3 clean up usages. `ui-check.js` + `contrast-check.js` updated for the
+  new palette (contrast-check now follows `var()` alias chains). Stylesheet links
+  version-stamped `?v=20261211` (pulled forward from step 7 per §10).
+  Verified: ui-check 352/352, contrast all AA, ui-smoke all pass.
+- [ ] 2. Surfaces: remove panel blur, flatten buttons, tighten radii
+- [ ] 3. Typography pass
+- [ ] 4. Intro band (replace hero)
+- [ ] 5. Hover-lift removal + focus/forced-colors
+- [ ] 6. Accessibility baseline + anti-pattern checklist
+- [ ] 7. Final version bump + full test matrix
 
 ## Adoption checklist
 

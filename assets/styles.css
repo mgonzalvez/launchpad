@@ -1,39 +1,41 @@
 /* Launchpad — shared Gonzhome design system (see tokenmaker/boardsplitter) */
+/* ===== Gonzhome PnP Design Standard — canonical tokens (ratified 2026-12-10) ===== */
 :root,
 html[data-theme="light"] {
   color-scheme: light;
   --bg: #f4f7fb;
-  --bg-deep: #e9eef7;
-  --panel: rgba(255, 255, 255, 0.78);
-  --panel-solid: #ffffff;
-  --panel-strong: #fbfcff;
-  --control-bg: rgba(247, 249, 253, 0.92);
+  --bg-deep: #e8eef8;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-strong: #fbfcff;
+  --surface-muted: rgba(235, 240, 248, 0.74);
+  --control-bg: rgba(247, 249, 253, 0.94);
   --ink: #11141b;
-  --ink-secondary: #4f596a;
-  --muted: #70798a;
-  --line: rgba(23, 37, 61, 0.11);
-  --line-strong: rgba(23, 37, 61, 0.18);
-  --accent: #1769ff;
-  --accent-hover: #075bea;
-  --accent-soft: rgba(23, 105, 255, 0.1);
-  --hover-bg: rgba(23, 105, 255, 0.05);
-  --accent-2: #7357ff;
-  --accent-3: #23874b;
-  --header-bg: rgba(249, 251, 255, 0.76);
-  --shadow-card: 0 20px 55px rgba(37, 50, 75, 0.09), 0 2px 8px rgba(37, 50, 75, 0.05);
-  --shadow-soft: 0 10px 30px rgba(37, 50, 75, 0.08), 0 2px 8px rgba(37, 50, 75, 0.04);
-  --shadow-float: 0 12px 30px rgba(23, 105, 255, 0.24);
-  --focus: 0 0 0 4px rgba(23, 105, 255, 0.16);
-  --radius-xl: 26px;
-  --radius-lg: 18px;
-  --radius-md: 13px;
-  --radius-sm: 10px;
-  --img-placeholder: radial-gradient(circle at 20% 20%, #f7fafd 0%, #e8eef6 55%, #dfe6f0 100%);
-  --body-bg: radial-gradient(circle at 12% 4%, #ffffff 0%, transparent 35%),
-    radial-gradient(circle at 88% 10%, #e2eef7 0%, transparent 34%),
-    linear-gradient(180deg, #f6f9fd 0%, #eef2f9 100%);
-  --hero-bg: linear-gradient(135deg, #fbfdff 0%, #eef4ff 55%, #f5f8fc 100%);
-  /* Status colors */
+  --text-secondary: #4f596a;
+  --muted: #737d8e;
+  --panel-border: rgba(23, 37, 61, 0.11);
+  --border-strong: rgba(23, 37, 61, 0.19);
+  --accent: #2456b8;            /* links, borders, icons, text accents */
+  --accent-solid: #2456b8;      /* filled controls (buttons, toggles, active states) */
+  --accent-solid-hover: #1c4494;
+  --accent-soft: rgba(36, 86, 184, 0.08);
+  --stage-grid: rgba(23, 37, 61, 0.055);
+  --ok: #23874b;
+  --warning: #9a5b00;
+  --danger: #c23b43;
+  --header-bg: rgba(249, 251, 255, 0.78);
+  --stage: rgba(229, 235, 245, 0.75);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.05);
+  --shadow-control: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --focus: 0 0 0 4px rgba(36, 86, 184, 0.2);
+  --radius-xl: 12px;
+  --radius-lg: 9px;
+  --radius-md: 8px;
+  --radius-sm: 7px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── Launchpad site tokens (status semantics — kept from the pre-standard palette) ── */
   --upcoming-bg: #e0ebff;
   --upcoming-ink: #1c4578;
   --upcoming-border: #92afd8;
@@ -86,68 +88,79 @@ html[data-theme="light"] {
   --watch-active-bg: #ffe5ef;
   --watch-active-ink: #8b1b53;
   --watch-active-border: #d69ab8;
-  --alert-bg: linear-gradient(135deg, #fff9e7 0%, #fff2cd 52%, #fff7e4 100%);
+  --alert-bg: #fff3cd;
   --alert-border: #d8b352;
   --alert-ink: #7b3b09;
   --alert-sub: #7a6544;
-  --nav-current-bg: rgba(23, 105, 255, 0.1);
-  --nav-current-border: #1769ff;
-  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2370798a' d='M6 8.5L1 3.5h10z'/%3E%3C/svg%3E");
-  /* Polish-pass tokens (stage 10) */
+  --nav-current-bg: rgba(36, 86, 184, 0.1);
+  --nav-current-border: #2456b8;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23737d8e' d='M6 8.5L1 3.5h10z'/%3E%3C/svg%3E");
   --live-badge-bg: #c32020;
   --live-badge-ink: #ffffff;
   --live-badge-border: #8d1313;
   --live-badge-shadow: 0 6px 14px rgba(195, 32, 32, 0.22);
-  --accent-strong: #075bea;
   --button-ink: #ffffff;
-  --shadow-hover: 0 26px 60px rgba(37, 50, 75, 0.14), 0 4px 12px rgba(37, 50, 75, 0.08);
-  --panel-shadow: 0 8px 18px rgba(37, 50, 75, 0.10);
   --carousel-bg: #0f2630;
   --collage-bg: #111111;
+
+  /* ── Migration aliases: legacy names → standard tokens. Delete as usages are cleaned up. ── */
+  --panel: var(--surface-muted);
+  --panel-solid: var(--surface-solid);
+  --panel-strong: var(--surface-strong);
+  --ink-secondary: var(--text-secondary);
+  --line: var(--panel-border);
+  --line-strong: var(--border-strong);
+  --accent-hover: var(--accent-solid-hover);
+  --accent-strong: var(--accent-solid);
+  --hover-bg: var(--accent-soft);
+  --accent-2: var(--accent);
+  --accent-3: var(--ok);
+  --shadow-soft: var(--shadow-card);
+  --shadow-hover: var(--shadow-card);
+  --panel-shadow: var(--shadow-control);
+  --img-placeholder: var(--bg-deep);
+  --body-bg: linear-gradient(180deg, var(--bg), var(--bg-deep));
+  --hero-bg: var(--surface-strong);
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
   --bg: #090b10;
   --bg-deep: #050609;
-  --panel: rgba(21, 24, 32, 0.82);
-  --panel-solid: #171a22;
-  --panel-strong: #1c202a;
+  --surface: #14171f;
+  --surface-solid: #171a22;
+  --surface-strong: #1c202a;
+  --surface-muted: rgba(35, 40, 52, 0.72);
   --control-bg: rgba(12, 15, 21, 0.88);
   --ink: #f4f6fb;
-  --ink-secondary: #b7bfcc;
+  --text-secondary: #b7bfcc;
   --muted: #8e98a8;
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.17);
-  --accent: #6592ff;
-  --accent-hover: #7ea3ff;
-  --accent-soft: rgba(101, 146, 255, 0.13);
-  --hover-bg: rgba(101, 146, 255, 0.08);
-  --accent-2: #9886ff;
-  --accent-3: #5bd686;
+  --panel-border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --accent: #8fb0ef;
+  --accent-solid: #3f66c4;
+  --accent-solid-hover: #4b74d6;
+  --accent-soft: rgba(125, 158, 230, 0.13);
+  --stage-grid: rgba(255, 255, 255, 0.05);
+  --ok: #5bd686;
+  --warning: #f0b35e;
+  --danger: #ff7075;
   --header-bg: rgba(10, 12, 17, 0.78);
-  --shadow-card: 0 22px 60px rgba(0, 0, 0, 0.34), 0 2px 10px rgba(0, 0, 0, 0.28);
-  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.25);
-  --shadow-float: 0 14px 36px rgba(28, 74, 190, 0.34);
-  --focus: 0 0 0 4px rgba(101, 146, 255, 0.2);
-  --radius-xl: 26px;
-  --radius-lg: 18px;
-  --radius-md: 13px;
-  --radius-sm: 10px;
-  --img-placeholder: radial-gradient(circle at 20% 20%, #1b2130 0%, #131824 55%, #0e1219 100%);
-  --body-bg: radial-gradient(circle at 12% 4%, #141926 0%, transparent 35%),
-    radial-gradient(circle at 88% 10%, #101623 0%, transparent 34%),
-    linear-gradient(180deg, #0e1219 0%, #090b10 100%);
-  --hero-bg: linear-gradient(135deg, #1a2030 0%, #151a26 55%, #12161f 100%);
-  --upcoming-bg: rgba(101, 146, 255, 0.16);
+  --stage: rgba(4, 6, 10, 0.52);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 30px rgba(0, 0, 0, 0.28);
+  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --focus: 0 0 0 4px rgba(143, 176, 239, 0.22);
+
+  /* ── Launchpad site tokens (dark — status semantics, tuned not inverted) ── */
+  --upcoming-bg: rgba(143, 176, 239, 0.16);
   --upcoming-ink: #c3d8ff;
-  --upcoming-border: rgba(101, 146, 255, 0.35);
+  --upcoming-border: rgba(143, 176, 239, 0.35);
   --promo-bg: rgba(244, 114, 182, 0.16);
   --promo-ink: #f2b8d4;
   --promo-border: rgba(244, 114, 182, 0.35);
-  --preview-bg: rgba(101, 146, 255, 0.13);
+  --preview-bg: rgba(143, 176, 239, 0.13);
   --preview-ink: #b7d3f8;
-  --preview-border: rgba(101, 146, 255, 0.3);
+  --preview-border: rgba(143, 176, 239, 0.3);
   --late-bg: rgba(152, 134, 255, 0.16);
   --late-ink: #cfc6ff;
   --late-border: rgba(152, 134, 255, 0.35);
@@ -165,12 +178,12 @@ html[data-theme="dark"] {
   --livechip-bg: rgba(255, 112, 117, 0.15);
   --livechip-ink: #f3b3b6;
   --livechip-border: rgba(255, 112, 117, 0.35);
-  --upchip-bg: rgba(101, 146, 255, 0.15);
+  --upchip-bg: rgba(143, 176, 239, 0.15);
   --upchip-ink: #bcd4ff;
-  --upchip-border: rgba(101, 146, 255, 0.35);
-  --prevchip-bg: rgba(101, 146, 255, 0.12);
+  --upchip-border: rgba(143, 176, 239, 0.35);
+  --prevchip-bg: rgba(143, 176, 239, 0.12);
   --prevchip-ink: #a9cbe8;
-  --prevchip-border: rgba(101, 146, 255, 0.3);
+  --prevchip-border: rgba(143, 176, 239, 0.3);
   --endchip-bg: rgba(240, 179, 94, 0.15);
   --endchip-ink: #d8c3a0;
   --endchip-border: rgba(240, 179, 94, 0.32);
@@ -191,24 +204,39 @@ html[data-theme="dark"] {
   --watch-active-bg: rgba(244, 114, 182, 0.15);
   --watch-active-ink: #f2b8d4;
   --watch-active-border: rgba(244, 114, 182, 0.4);
-  --alert-bg: linear-gradient(135deg, rgba(240, 179, 94, 0.12) 0%, rgba(240, 179, 94, 0.07) 52%, rgba(240, 179, 94, 0.1) 100%);
+  --alert-bg: rgba(240, 179, 94, 0.12);
   --alert-border: rgba(240, 179, 94, 0.4);
   --alert-ink: #f2d38b;
   --alert-sub: #cdb894;
-  --nav-current-bg: rgba(101, 146, 255, 0.16);
-  --nav-current-border: #6592ff;
+  --nav-current-bg: rgba(143, 176, 239, 0.16);
+  --nav-current-border: #8fb0ef;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238e98a8' d='M6 8.5L1 3.5h10z'/%3E%3C/svg%3E");
-  /* Polish-pass tokens (stage 10) */
   --live-badge-bg: #b32a2a;
   --live-badge-ink: #ffffff;
   --live-badge-border: rgba(255, 255, 255, 0.22);
   --live-badge-shadow: 0 6px 14px rgba(179, 42, 42, 0.38);
-  --accent-strong: #3f6bd6;
   --button-ink: #ffffff;
-  --shadow-hover: 0 28px 62px rgba(0, 0, 0, 0.42), 0 4px 14px rgba(0, 0, 0, 0.30);
-  --panel-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
   --carousel-bg: #0b1418;
   --collage-bg: #0a0d10;
+
+  /* ── Migration aliases: legacy names → standard tokens. Delete as usages are cleaned up. ── */
+  --panel: var(--surface-muted);
+  --panel-solid: var(--surface-solid);
+  --panel-strong: var(--surface-strong);
+  --ink-secondary: var(--text-secondary);
+  --line: var(--panel-border);
+  --line-strong: var(--border-strong);
+  --accent-hover: var(--accent-solid-hover);
+  --accent-strong: var(--accent-solid);
+  --hover-bg: var(--accent-soft);
+  --accent-2: var(--accent);
+  --accent-3: var(--ok);
+  --shadow-soft: var(--shadow-card);
+  --shadow-hover: var(--shadow-card);
+  --panel-shadow: var(--shadow-control);
+  --img-placeholder: var(--bg-deep);
+  --body-bg: linear-gradient(180deg, var(--bg), var(--bg-deep));
+  --hero-bg: var(--surface-strong);
 }
 
 * { box-sizing: border-box; }
