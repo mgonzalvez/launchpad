@@ -1,7 +1,7 @@
 # TODO — Adopt the Gonzhome PnP Design Standard
 
 - **Repo:** `launchpad`
-- **Status:** 🟨 In progress — steps 1–3 of 7 done (2026-12-11)
+- **Status:** 🟨 In progress — steps 1–4 of 7 done (2026-12-11)
 - **Standard ratified:** 2026-12-10
 - **Reference implementation:** [`card_extractor`](https://github.com/mgonzalvez/card_extractor) (commits `3357beb`, `d90b6a1`)
 - **Site-specific guidance:** Crowdfunding tracker — tokens + typography; card/list density stays.
@@ -29,8 +29,13 @@
   watchlist count; five `line-height: 1` bumps to 1.1; search placeholder `...` → `…`.
   Weights were already 400/600/700-only. ui-check gained six §4 lockdown checks (358/358).
   All asset links (CSS + JS) version-stamped `?v=20261211c`.
-- [ ] 4. Intro band (replace hero)
-- [ ] 4. Intro band (replace hero)
+- [x] **4. Intro band (2026-12-11)** — `.hero` restyled as a compact intro band: headline
+  capped at 2.4rem (was 2.8rem), shadow removed (border-only elevation), copy + optional
+  diagram side-by-side, stacking on narrow viewports. Home gets an inline SVG domain
+  diagram (print sheet of campaign slots, crop marks, dashed cut lines, one live slot)
+  with light-theme presentation-attribute fallbacks + dark-mode retune overrides.
+  `.profile-hero` accent bar switched off the violet alias. Five new ui-check locks
+  (363/363). Version stamp `?v=20261211d`.
 - [ ] 5. Hover-lift removal + focus/forced-colors
 - [ ] 6. Accessibility baseline + anti-pattern checklist
 - [ ] 7. Final version bump + full test matrix
