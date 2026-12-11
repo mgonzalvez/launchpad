@@ -374,7 +374,7 @@ const check = (name, ok, detail = '') => {
     const cardState = () => evalJs(`(function () {
       const card = document.querySelector('.card');
       const cs = getComputedStyle(card);
-      return JSON.stringify({ transform: cs.transform, shadow: cs.boxShadow });
+      return JSON.stringify({ transform: cs.transform, border: cs.borderTopColor, bg: cs.backgroundColor });
     })()`);
     const badgeRow = JSON.parse(await evalJs(`(function () {
       const row = document.querySelector('.card-badges');
@@ -399,13 +399,10 @@ const check = (name, ok, detail = '') => {
     await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: point.x, y: point.y });
     await sleep(500);
     const afterHover = await cardState();
-    check('stage10: cards lift + deepen shadow on hover', beforeHover !== afterHover, `before ${beforeHover} / after ${afterHover}`);
-    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-    await sleep(400);
-    const reducedHover = await cardState();
-    check('stage10: hover lift is off under prefers-reduced-motion', reducedHover === beforeHover, reducedHover);
-    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: '' }] });
-    await sleep(300);
+    const beforeState = JSON.parse(beforeHover), afterState = JSON.parse(afterHover);
+    check('stage10: card hover gives border/bg feedback without lifting',
+      beforeHover !== afterHover && beforeState.transform === afterState.transform && afterState.transform === 'none',
+      `before ${beforeHover} / after ${afterHover}`);
     const mobileBadgeStack = JSON.parse(await evalJs(`(function () {
       const badges = document.querySelector('.card-badges');
       const cs = getComputedStyle(badges);

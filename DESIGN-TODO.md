@@ -1,7 +1,7 @@
 # TODO — Adopt the Gonzhome PnP Design Standard
 
 - **Repo:** `launchpad`
-- **Status:** 🟨 In progress — steps 1–4 of 7 done (2026-12-11)
+- **Status:** 🟨 In progress — steps 1–5 of 7 done (2026-12-11)
 - **Standard ratified:** 2026-12-10
 - **Reference implementation:** [`card_extractor`](https://github.com/mgonzalvez/card_extractor) (commits `3357beb`, `d90b6a1`)
 - **Site-specific guidance:** Crowdfunding tracker — tokens + typography; card/list density stays.
@@ -36,7 +36,12 @@
   with light-theme presentation-attribute fallbacks + dark-mode retune overrides.
   `.profile-hero` accent bar switched off the violet alias. Five new ui-check locks
   (363/363). Version stamp `?v=20261211d`.
-- [ ] 5. Hover-lift removal + focus/forced-colors
+- [x] **5. Interaction + motion (2026-12-11)** — hover-lift removed everywhere: cards/tiles
+  now give border + background feedback only; `.cta` gets a `:active` `scale(0.98)` press
+  state instead of a hover lift. Added `forced-colors` focus fallback, global
+  `prefers-reduced-motion` disable (animations + transitions), and `touch-action:
+  manipulation` on controls. Dead `--shadow-hover` alias deleted. ui-smoke hover check
+  rewritten (feedback without lift); six new ui-check locks (368/368). Stamp `?v=20261211e`.
 - [ ] 6. Accessibility baseline + anti-pattern checklist
 - [ ] 7. Final version bump + full test matrix
 

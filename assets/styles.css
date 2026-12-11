@@ -116,7 +116,6 @@ html[data-theme="light"] {
   --accent-2: var(--accent);
   --accent-3: var(--ok);
   --shadow-soft: var(--shadow-card);
-  --shadow-hover: var(--shadow-card);
   --panel-shadow: var(--shadow-control);
   --img-placeholder: var(--bg-deep);
   --body-bg: linear-gradient(180deg, var(--bg), var(--bg-deep));
@@ -232,7 +231,6 @@ html[data-theme="dark"] {
   --accent-2: var(--accent);
   --accent-3: var(--ok);
   --shadow-soft: var(--shadow-card);
-  --shadow-hover: var(--shadow-card);
   --panel-shadow: var(--shadow-control);
   --img-placeholder: var(--bg-deep);
   --body-bg: linear-gradient(180deg, var(--bg), var(--bg-deep));
@@ -240,6 +238,15 @@ html[data-theme="dark"] {
 }
 
 * { box-sizing: border-box; }
+
+/* Touch: kill the 300ms double-tap delay on all controls (§7). */
+button,
+input,
+select,
+textarea,
+.cta {
+  touch-action: manipulation;
+}
 
 body {
   margin: 0;
@@ -266,6 +273,14 @@ a:hover { color: var(--accent-hover); }
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   box-shadow: var(--focus);
+}
+
+/* High-contrast mode: keep a real focus outline, drop the ring shadow. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight;
+    box-shadow: none;
+  }
 }
 
 /* Skip link: hidden until a keyboard user focuses it. */
@@ -677,22 +692,21 @@ html[data-theme="dark"] .hero-diagram .dm-cut { stroke: #8fb0ef; }
   z-index: 2;
 }
 
-/* Cards and tiles lift slightly on hover — decorative, so motion-gated. */
-@media (prefers-reduced-motion: no-preference) {
-  .card,
-  .tile,
-  .blog-post-card,
-  .issue-item {
-    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
-  }
-  .card:hover,
-  .tile:hover,
-  .blog-post-card:hover,
-  .issue-item:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-hover);
-    border-color: var(--line-strong);
-  }
+/* Hover feedback is color/border only — no lift (design standard §7).
+   Transforms are reserved for :active press states. */
+.card,
+.tile,
+.blog-post-card,
+.issue-item {
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.card:hover,
+.tile:hover,
+.blog-post-card:hover,
+.issue-item:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-strong);
 }
 
 .card-body { padding: 16px; }
@@ -915,7 +929,7 @@ html[data-theme="dark"] .hero-diagram .dm-cut { stroke: #8fb0ef; }
   color: var(--button-ink);
   text-decoration: none;
   font-weight: 700;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 /* Explicit hover: the generic `a:hover` would otherwise paint accent text on
@@ -926,8 +940,9 @@ html[data-theme="dark"] .hero-diagram .dm-cut { stroke: #8fb0ef; }
   color: var(--button-ink);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .cta:hover { transform: translateY(-1px); }
+/* Press state: transforms live here, not on hover (§7). */
+.cta:active {
+  transform: scale(0.98);
 }
 
 .form-panel {
@@ -1294,6 +1309,11 @@ small { color: var(--muted); }
   .carousel-slide,
   .smart-image-backdrop { transition: none; }
   html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .live-strip h3 {

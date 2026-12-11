@@ -338,8 +338,17 @@ check('data: every local project image is under 900 KB', biggest <= 900 * 1024, 
 
 // ── 10. Stage 10: polish pass ──────────────────────────────
 
-check('CSS: card + tile hover lift is gated behind prefers-reduced-motion',
-  /@media \(prefers-reduced-motion: no-preference\)[\s\S]{0,600}?\.card:hover/.test(css));
+check('CSS: no hover-lift transforms (standard §7)',
+  !/:hover[^{]*{[^}]*translateY/.test(css) && !/transform:\s*translateY/.test((css.match(/\.card:hover[\s\S]*?}/) || [''])[0]));
+check('CSS: card hover feedback is border/background, not shadow',
+  /\.card:hover[\s\S]*?{[^}]*border-color:\s*var\(--line-strong\)[^}]*}/.test(css));
+check('CSS: CTA has an :active press state instead of hover lift',
+  /\.cta:active\s*{[^}]*transform:\s*scale\(0\.98\)/.test(css));
+check('CSS: forced-colors focus fallback present',
+  /@media \(forced-colors:\s*active\)\s*{[\s\S]{0,240}?:focus-visible/.test(css));
+check('CSS: controls set touch-action: manipulation', /touch-action:\s*manipulation/.test(css));
+check('CSS: prefers-reduced-motion disable is global',
+  /@media \(prefers-reduced-motion:\s*reduce\)[\s\S]{0,500}?animation-duration/.test(css));
 check('CSS: accent-filled controls darken on hover via --accent-strong',
   /\.cta:hover\s*\{[^}]*var\(--accent-strong\)/.test(css) &&
   /button:hover\s*\{[^}]*var\(--accent-strong\)/.test(css) &&
