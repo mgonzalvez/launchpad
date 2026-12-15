@@ -3435,6 +3435,19 @@
       "primaryUrl": "https://www.kickstarter.com/projects/six-lanterns/six-lanterns",
       "designer": "Jerica Collective LLC",
       "publisher": "Jerica Collective LLC"
+    },
+    {
+      "slug": "inkulinati-the-print-and-play-board-game",
+      "title": "Inkulinati: The Print & Play Board Game",
+      "summary": "A Print & Play board game adaptation of the popular PC game Inkulinati!",
+      "image": "/uploads/inkulinati-pnp.jpg",
+      "platform": "Kickstarter",
+      "launchDate": "",
+      "endDate": "",
+      "isPreview": true,
+      "primaryUrl": "https://www.kickstarter.com/projects/radek-ignatow/inkulinati-the-print-and-play-board-game",
+      "designer": "Radek Ignatow",
+      "publisher": "Radek Ignatow"
     }
   ],
   "designers": [
