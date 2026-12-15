@@ -3016,6 +3016,7 @@
       "summary": "A highly interactive competitive game for 1 to 5 players for 30 minutes per game in print and play format.",
       "image": "/uploads/octo_elementis.jpg",
       "platform": "Kickstarter",
+      "designer": "Blue Ice Games",
       "publisher": "Blue Ice Games",
       "primaryUrl": "https://www.kickstarter.com/projects/blue-ice-games/octo-elementis",
       "isPreview": true,
@@ -3421,6 +3422,19 @@
       "hasPreOrder": false,
       "preOrderUrl": null,
       "notes": []
+    },
+    {
+      "slug": "six-lanterns-to-rlyeh",
+      "title": "Six Lanterns to R'lyeh",
+      "summary": "A cosmic horror solo journaling RPG doomed to end in tragedy. Draw cards, roll dice, and write your way through a dying world.",
+      "image": "/uploads/six-lanterns-to-rlyeh.jpg",
+      "platform": "Kickstarter",
+      "launchDate": "",
+      "endDate": "",
+      "isPreview": true,
+      "primaryUrl": "https://www.kickstarter.com/projects/six-lanterns/six-lanterns",
+      "designer": "Jerica Collective LLC",
+      "publisher": "Jerica Collective LLC"
     }
   ],
   "designers": [
@@ -4537,6 +4551,18 @@
       "name": "Robin Stokkel",
       "bggUrl": "",
       "bio": ""
+    },
+    {
+      "slug": "jerica-collective-llc",
+      "name": "Jerica Collective LLC",
+      "bggUrl": "",
+      "bio": ""
+    },
+    {
+      "slug": "blue-ice-games",
+      "name": "Blue Ice Games",
+      "bggUrl": "",
+      "bio": ""
     }
   ],
   "publishers": [
@@ -5479,6 +5505,12 @@
     {
       "slug": "four-suit-studio",
       "name": "Four Suit Studio",
+      "bggUrl": "",
+      "bio": ""
+    },
+    {
+      "slug": "jerica-collective-llc",
+      "name": "Jerica Collective LLC",
       "bggUrl": "",
       "bio": ""
     }
