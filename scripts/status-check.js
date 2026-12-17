@@ -348,14 +348,14 @@ function loadLocalPages() {
       if (Date.now() - fs.statSync(file).mtimeMs > 90 * 86400000) continue; // ignore ancient saves
       const body = fs.readFileSync(file, 'utf8');
       const canon = (body.match(/property="og:url" content="([^"]+)"/i) || body.match(/rel="canonical" href="([^"]+)"/i) || [])[1];
-      if (canon) localPages.set(canon.replace(/[/?#].*$/, '').replace(/\/$/, ''), { file, body });
+      if (canon) localPages.set(canon.replace(/[?#].*$/, '').replace(/\/$/, ''), { file, body });
     }
   }
   return localPages;
 }
 
 function localEvidence(project) {
-  const key = String(project.primaryUrl || '').replace(/[/?#].*$/, '').replace(/\/$/, '');
+  const key = String(project.primaryUrl || '').replace(/[?#].*$/, '').replace(/\/$/, '');
   const hit = loadLocalPages().get(key);
   if (!hit) return null;
   const parsed = parseGeneric(hit.body, project.primaryUrl);
