@@ -3448,6 +3448,19 @@
       "primaryUrl": "https://www.kickstarter.com/projects/radek-ignatow/inkulinati-the-print-and-play-board-game",
       "designer": "Radek Ignatow",
       "publisher": "Radek Ignatow"
+    },
+    {
+      "slug": "nocturne-court",
+      "title": "Nocturne Court",
+      "summary": "A solo vampire deduction card game: a hunt against the clock in which nine suspects watch from the 3×3 court — deduce the hidden Master's Wing, Station, and Bane, and strike before the 8th Blood Moon falls.",
+      "image": "/uploads/nocturne-court.jpg",
+      "platform": "Gamefound",
+      "launchDate": "",
+      "endDate": "",
+      "isPreview": true,
+      "primaryUrl": "https://gamefound.com/en/projects/florianfiedler/nocturnalcourt",
+      "designer": "Florian Fiedler",
+      "publisher": "Florian Fiedler"
     }
   ],
   "designers": [
