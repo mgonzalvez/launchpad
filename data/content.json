@@ -1684,7 +1684,9 @@
       "endDate": "2026-11-03",
       "primaryUrl": "https://www.kickstarter.com/projects/rawrgames/roll-breakers",
       "designer": "Alexz Martínez",
-      "publisher": "RAWR! Games"
+      "publisher": "RAWR! Games",
+      "isLatePledge": true,
+      "latePledgeUrl": "https://www.kickstarter.com/projects/rawrgames/roll-breakers"
     },
     {
       "slug": "dragon-vs-kingdom-2",
@@ -2475,7 +2477,9 @@
       "primaryUrl": "https://www.gamefound.com/en/projects/giza-games/biozero-tokyo",
       "isPreview": false,
       "launchDate": "2026-11-16",
-      "endDate": "2026-12-07"
+      "endDate": "2026-12-08",
+      "isLatePledge": true,
+      "latePledgeUrl": "https://gamefound.com/en/projects/giza-games/biozero-tokyo"
     },
     {
       "slug": "la-familia-unfinished-business",
@@ -3461,6 +3465,19 @@
       "primaryUrl": "https://gamefound.com/en/projects/florianfiedler/nocturnalcourt",
       "designer": "Florian Fiedler",
       "publisher": "Florian Fiedler"
+    },
+    {
+      "slug": "tenshu-one",
+      "title": "Tenshu ONE",
+      "summary": "An 18-card print-and-play Japanese castle-building game set in the Sengoku period: expand your domain by constructing magnificent Tenshu, hosting seasonal festivals, and fulfilling your Edicts. Solo & co-op, 1–3 players, 15 minutes.",
+      "image": "/uploads/tenshu-one.jpg",
+      "platform": "Kickstarter",
+      "launchDate": "2026-11-27",
+      "endDate": "2026-12-18",
+      "isPreview": false,
+      "primaryUrl": "https://www.kickstarter.com/projects/pocketnebulagames/tenshu-one",
+      "designer": "Pocket Nebula Games",
+      "publisher": "Pocket Nebula Games"
     }
   ],
   "designers": [
@@ -4589,6 +4606,12 @@
       "name": "Blue Ice Games",
       "bggUrl": "",
       "bio": ""
+    },
+    {
+      "slug": "pocket-nebula-games",
+      "name": "Pocket Nebula Games",
+      "bggUrl": "",
+      "bio": ""
     }
   ],
   "publishers": [
@@ -5537,6 +5560,12 @@
     {
       "slug": "jerica-collective-llc",
       "name": "Jerica Collective LLC",
+      "bggUrl": "",
+      "bio": ""
+    },
+    {
+      "slug": "pocket-nebula-games",
+      "name": "Pocket Nebula Games",
       "bggUrl": "",
       "bio": ""
     }
