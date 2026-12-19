@@ -3203,9 +3203,9 @@
       "summary": "Go door-to-door singing Christmas carols more clearly and in tune than anyone else. But be careful - the more you sing, the more grumpy neighbours will complain and try to stop you!",
       "image": "/uploads/caroling_chalenge.jpg",
       "platform": "Gamefound",
-      "launchDate": "",
-      "endDate": "",
-      "isPreview": true,
+      "launchDate": "2026-12-01",
+      "endDate": "2026-12-18",
+      "isPreview": false,
       "primaryUrl": "https://gamefound.com/en/projects/teetotum-game-studios/the-caroling-challenge",
       "designer": "Teetotum Game Studios",
       "publisher": "Teetotum Game Studios"
