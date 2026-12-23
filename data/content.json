@@ -3478,6 +3478,45 @@
       "primaryUrl": "https://www.kickstarter.com/projects/pocketnebulagames/tenshu-one",
       "designer": "Pocket Nebula Games",
       "publisher": "Pocket Nebula Games"
+    },
+    {
+      "slug": "trails-and-tails-the-board-game",
+      "title": "Trails & Tails - The board game",
+      "summary": "A Super simple family-friendly roll-and-move adventure game with platformer-inspired exploration for all ages.",
+      "image": "/uploads/trails-and-tails.jpg",
+      "platform": "Kickstarter",
+      "launchDate": "2026-12-22",
+      "endDate": "2027-01-13",
+      "isPreview": false,
+      "primaryUrl": "https://www.kickstarter.com/projects/trailsandtails/trails-and-tails-the-board-game",
+      "designer": "William Tjong",
+      "publisher": "William Tjong"
+    },
+    {
+      "slug": "gloomroll-roll-slay",
+      "title": "GloomRoll - Roll & Slay",
+      "summary": "The 'Roll' Series continues! Print 3 sheets, grab D6s & a pencil, and roll A LOT of dice in simultaneous combat. Level up 4 heroes through a branching talent tree across 12 solo & co-op boss chapters.",
+      "image": "/uploads/gloomroll.jpg",
+      "platform": "Gamefound",
+      "launchDate": "",
+      "endDate": "",
+      "isPreview": true,
+      "primaryUrl": "https://gamefound.com/en/projects/florianfiedler/gloomroll---roll--slay",
+      "designer": "Florian Fiedler",
+      "publisher": "Florian Fiedler"
+    },
+    {
+      "slug": "linko-project-build-block-align",
+      "title": "Linko - Project : Build, Block, Align.",
+      "summary": "In LINKO, players build the playing area themselves, card by card!",
+      "image": "/uploads/linko.jpg",
+      "platform": "Kickstarter",
+      "launchDate": "2026-12-19",
+      "endDate": "2027-01-28",
+      "isPreview": false,
+      "primaryUrl": "https://www.kickstarter.com/projects/linkogame/linko-project-build-block-align",
+      "designer": "JALF Games",
+      "publisher": "JALF Games"
     }
   ],
   "designers": [
@@ -4612,6 +4651,18 @@
       "name": "Pocket Nebula Games",
       "bggUrl": "",
       "bio": ""
+    },
+    {
+      "slug": "william-tjong",
+      "name": "William Tjong",
+      "bggUrl": "",
+      "bio": ""
+    },
+    {
+      "slug": "jalf-games",
+      "name": "JALF Games",
+      "bggUrl": "",
+      "bio": ""
     }
   ],
   "publishers": [
@@ -5566,6 +5617,18 @@
     {
       "slug": "pocket-nebula-games",
       "name": "Pocket Nebula Games",
+      "bggUrl": "",
+      "bio": ""
+    },
+    {
+      "slug": "william-tjong",
+      "name": "William Tjong",
+      "bggUrl": "",
+      "bio": ""
+    },
+    {
+      "slug": "jalf-games",
+      "name": "JALF Games",
       "bggUrl": "",
       "bio": ""
     }
