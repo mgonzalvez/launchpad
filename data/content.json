@@ -3517,6 +3517,19 @@
       "primaryUrl": "https://www.kickstarter.com/projects/linkogame/linko-project-build-block-align",
       "designer": "JALF Games",
       "publisher": "JALF Games"
+    },
+    {
+      "slug": "vampire-dungeons",
+      "title": "Vampire Dungeons",
+      "summary": "Torn between man and beast, a vampire descends into the cult's dungeon to save the princess before the ritual ends.",
+      "image": "https://i.ibb.co/mVt3zVVQ/story-main6.jpg",
+      "platform": "Kickstarter",
+      "launchDate": "2027-01-12",
+      "endDate": "2027-01-26",
+      "isPreview": false,
+      "primaryUrl": "https://www.kickstarter.com/projects/nukazombee/vampire-dungeons",
+      "designer": "Denis Kurdiukov",
+      "publisher": "Nuka Zombee Games"
     }
   ],
   "designers": [
