@@ -3530,6 +3530,25 @@
       "primaryUrl": "https://www.kickstarter.com/projects/nukazombee/vampire-dungeons",
       "designer": "Denis Kurdiukov",
       "publisher": "Nuka Zombee Games"
+    },
+    {
+      "slug": "brain-not-included",
+      "title": "Brain Not Included - May the Highest IQ Win",
+      "summary": "A ridiculously competitive print-and-play card game for 2-6 players. 180 cards. Unlimited stupidity.",
+      "image": "/uploads/brain-not-included.jpg",
+      "platform": "Kickstarter",
+      "launchDate": "2026-12-28",
+      "endDate": "2027-01-18",
+      "isPreview": false,
+      "primaryUrl": "https://www.kickstarter.com/projects/printifact/brain-not-included-may-the-highest-iq-win",
+      "designer": "Printifact",
+      "designers": [
+        "Printifact"
+      ],
+      "publisher": "Printifact",
+      "publishers": [
+        "Printifact"
+      ]
     }
   ],
   "designers": [
@@ -4676,6 +4695,12 @@
       "name": "JALF Games",
       "bggUrl": "",
       "bio": ""
+    },
+    {
+      "slug": "printifact",
+      "name": "Printifact",
+      "bggUrl": "",
+      "bio": ""
     }
   ],
   "publishers": [
@@ -5642,6 +5667,12 @@
     {
       "slug": "jalf-games",
       "name": "JALF Games",
+      "bggUrl": "",
+      "bio": ""
+    },
+    {
+      "slug": "printifact",
+      "name": "Printifact",
       "bggUrl": "",
       "bio": ""
     }
