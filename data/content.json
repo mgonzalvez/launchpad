@@ -3549,6 +3549,19 @@
       "publishers": [
         "Printifact"
       ]
+    },
+    {
+      "slug": "beyond-evidence",
+      "title": "Beyond Evidence",
+      "summary": "A solo print-and-play ghost hunt: explore a haunted house, collect evidence, and find out which of the 6 ghosts never left. Print it at home or play the digital version in your browser.",
+      "image": "/uploads/beyond-evidence.jpg",
+      "platform": "Kickstarter",
+      "launchDate": "",
+      "endDate": "",
+      "isPreview": true,
+      "primaryUrl": "https://www.kickstarter.com/projects/printandgame/beyond-evidence-solo-print-and-play-ghost-deduction-game",
+      "designer": "PRINTANDGAME",
+      "publisher": "PRINTANDGAME"
     }
   ],
   "designers": [
