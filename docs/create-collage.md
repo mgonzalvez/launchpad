@@ -65,7 +65,13 @@ Do the whole collage in one Python pass — it is shorter than the ImageMagick e
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 src = [("ark-helior.png", "Ark Helior"), ("forgotten_paths.jpg", "Forgotten Paths"), ...]  # row-major
-FONT = "/System/Library/Fonts/Helvetica.ttc"
+import os
+# Helvetica on macOS; Liberation Sans (Helvetica-metric) on Linux; DejaVu fallback
+FONT = next(p for p in (
+    "/System/Library/Fonts/Helvetica.ttc",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+) if os.path.exists(p))
 CELL, BAR, MAXW = 400, 80, 384
 
 for i, (f, title) in enumerate(src, 1):
@@ -113,7 +119,7 @@ draw.text(((CELL - tw) // 2 - b[0], area + (BAR - th) // 2 - b[1]),
           title, fill=(255, 255, 255), font=font)
 ```
 
-Subtracting `b[0]`/`b[1]` from the centred position matters — Helvetica's bbox origin is not the glyph's top-left, so omitting it pushes long titles up and left.
+Subtracting `b[0]`/`b[1]` from the centred position matters — Helvetica-family fonts' bbox origin is not the glyph's top-left, so omitting it pushes long titles up and left.
 
 **Title shortening rules** (still apply — shorter titles stay at 30pt instead of shrinking):
 - Strip taglines, subtitles and bracketed descriptors (`[A Solo 4x Card Game]`, `: The Card Game`, `: Uncover the truth`)
