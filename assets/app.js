@@ -161,20 +161,26 @@ function isSameLocalDay(a, b) {
     && a.getDate() === b.getDate();
 }
 
+// Canonical family list per Martin (2027-01-01): gonzhome, pnpfinder, launchpad,
+// pnpdaily, ai-sniffer, pnptools, formatter, extractor, prototyper, tokenmaker,
+// dicemaker, boardsplitter — minus this site (launchpad) itself.
 const TOOLS_LINKS = [
-  ['http://pnpfinder.com', 'PnPFinder'],
+  ['https://gonzhome.us', 'Gonzhome'],
+  ['https://pnpfinder.com', 'PnPFinder'],
+  ['https://pnpdaily.gonzhome.us', 'PnP Daily'],
+  ['https://ai-sniffer.gonzhome.us', 'AI Game Sniffer'],
   ['https://pnptools.gonzhome.us', 'PnPTools'],
-  ['https://prototyper.gonzhome.us', 'Prototyper'],
   ['https://formatter.gonzhome.us', 'Card Formatter'],
   ['https://extractor.gonzhome.us', 'Card Extractor'],
-  ['https://boardsplitter.gonzhome.us', 'BoardSplitter'],
+  ['https://prototyper.gonzhome.us', 'Card Prototyper'],
   ['https://tokenmaker.gonzhome.us', 'TokenMaker'],
-  ['https://dicemaker.gonzhome.us', 'DiceMaker']
+  ['https://dicemaker.gonzhome.us', 'DiceMaker'],
+  ['https://boardsplitter.gonzhome.us', 'BoardSplitter']
 ];
 
 function toolsLinksHtml() {
   return TOOLS_LINKS
-    .map(([href, label]) => `<a href="${href}" target="_blank" rel="noreferrer noopener">${label}</a>`)
+    .map(([href, label]) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`)
     .join('');
 }
 
@@ -242,7 +248,7 @@ function header(active = '') {
           <nav class="nav" aria-label="Primary">
             ${links.map(([href, label]) => `<a href="${withBase(href)}"${label === active ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
             <details class="tools-menu">
-              <summary>Tools</summary>
+              <summary>Related Sites</summary>
               <div class="tools-list">
                 ${toolsLinksHtml()}
               </div>
